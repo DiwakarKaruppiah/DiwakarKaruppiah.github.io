@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Read an EIS Nyquist Plot of a Lithium-Ion Cell | Diwakar Karuppiah, PhD</title>
+<meta name="description" content="A technical guide to electrochemical impedance spectroscopy (EIS) for lithium-ion and sodium-ion cells: interpreting the Nyquist plot, choosing and validating an equivalent circuit, measurement protocol, acceptance checks and a minimum reporting checklist.">
+<meta name="author" content="Diwakar Karuppiah">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.diwakarkaruppiah.com/insights/eis-nyquist-plot-lithium-ion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Diwakar Karuppiah, PhD">
+<meta property="og:title" content="How to read an EIS Nyquist plot of a lithium-ion cell">
+<meta property="og:description" content="Interpretation, equivalent-circuit fitting, measurement protocol, acceptance checks and a minimum reporting checklist.">
+<meta property="og:url" content="https://www.diwakarkaruppiah.com/insights/eis-nyquist-plot-lithium-ion.html">
+<meta property="og:image" content="https://www.diwakarkaruppiah.com/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () { var d = document.documentElement, m = 'dark';
+    try { var s = localStorage.getItem('dk-theme'); if (s === 'light' || s === 'dark') m = s;
+      else if (s === 'system' && window.matchMedia) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) {}
+    d.setAttribute('data-theme', m); })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to read an EIS Nyquist plot of a lithium-ion cell",
+  "description": "Interpreting the Nyquist plot, choosing and validating an equivalent circuit, measurement protocol, acceptance checks and a minimum reporting checklist.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@id": "https://www.diwakarkaruppiah.com/#person", "@type": "Person", "name": "Diwakar Karuppiah", "url": "https://www.diwakarkaruppiah.com/" },
+  "publisher": { "@id": "https://www.diwakarkaruppiah.com/#person" },
+  "mainEntityOfPage": "https://www.diwakarkaruppiah.com/insights/eis-nyquist-plot-lithium-ion.html",
+  "about": ["Electrochemical impedance spectroscopy", "Lithium-ion battery", "Sodium-ion battery", "Equivalent circuit fitting", "Kramers–Kronig validation"],
+  "citation": [
+    "https://doi.org/10.1021/acsmeasuresciau.2c00070",
+    "https://doi.org/10.1038/s41467-021-26894-5",
+    "https://doi.org/10.1149/1.2044210",
+    "https://doi.org/10.1016/j.electacta.2014.01.034",
+    "https://doi.org/10.1016/j.electacta.2015.09.097",
+    "https://doi.org/10.1002/celc.202100108"
+  ]
+}
+</script>
+<link rel="icon" href="../assets/logo/favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../"><img src="../assets/logo/favicon/favicon.svg" alt="">Diwakar Karuppiah, PhD</a>
+  <a class="btn" href="../#contact">Free consultation</a>
+</header>
+
+<article>
+  <p class="kicker"><a href="./">Insights</a> · Electrochemistry · Technical note</p>
+  <h1>How to read an EIS Nyquist plot of a lithium-ion cell</h1>
+  <p class="lede">Electrochemical impedance spectroscopy (EIS) tells you <em>where</em> a cell loses performance: in the electrolyte, in a surface film, in charge transfer or in diffusion. This note covers how to interpret the spectrum, how to fit it defensibly, and how to measure it so that results can be compared across cells, batches and labs.</p>
+  <p class="meta">Diwakar Karuppiah, PhD · 19 December 2026 · about 12 minutes · Applies to Li-ion and Na-ion half cells, full cells and solid electrolytes</p>
+
+  <div class="box summary">
+    <h2 class="h-sm">Key points</h2>
+    <ul>
+      <li>Each feature of a Nyquist plot maps to a physical process, but in a two-electrode cell <strong>both electrodes contribute to every arc</strong>. Assigning an arc to one electrode needs a reference electrode or symmetric cells.</li>
+      <li>Most disagreements between EIS results come from <strong>measurement conditions</strong> (state of charge, temperature, rest, amplitude), not from the cell. Fix them in a written protocol before the study starts.</li>
+      <li><strong>Validate the data before fitting it.</strong> A Kramers–Kronig test detects drift and non-linearity that no circuit model can correct.</li>
+      <li>Fit the <strong>simplest physically justified circuit</strong>, keep it fixed across the series, and report parameter uncertainties alongside the values.</li>
+    </ul>
+  </div>
+
+  <h2>1. What EIS measures</h2>
+  <p>EIS applies a small sinusoidal perturbation to the cell, usually a voltage of a few millivolts, and measures the current response across a wide frequency range, typically from about 100 kHz down to 10 mHz or lower. At each frequency the result is a complex impedance Z = Z′ + jZ″. The real part Z′ is resistive. The imaginary part Z″ comes from capacitive and diffusive behaviour.</p>
+  <p>The method is useful because processes in a cell have different time constants. Ion migration in the electrolyte responds almost instantly, interfacial charge transfer is slower, and solid-state diffusion is slowest. Sweeping the frequency separates them, provided their time constants differ enough [1, 2].</p>
+
+  <h2>2. Reading the Nyquist plot</h2>
+  <p>A Nyquist plot shows −Z″ against Z′, with each point one frequency: high frequency on the left, low frequency on the right. <strong>Both axes must use the same scale</strong>; otherwise semicircles look like ellipses and visual comparison is misleading. Always provide the Bode plot (|Z| and phase against frequency) as well, because the Nyquist plot hides the frequency information.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 320" role="img" aria-labelledby="nyq-t nyq-d">
+      <title id="nyq-t">Schematic Nyquist plot of a lithium-ion cell</title>
+      <desc id="nyq-d">An offset from the origin (R_s), a small high-frequency semicircle (surface film, R_SEI), a larger mid-frequency semicircle (charge transfer, R_ct), then a 45-degree line (Warburg diffusion) rising to a steep low-frequency tail.</desc>
+      <path class="ax" d="M50 262 H610 M50 262 V24"/>
+      <text x="560" y="290" class="mono">Z′ (Ω)</text>
+      <text x="14" y="40" class="mono">−Z″</text>
+      <path class="guide" d="M110 262 V200 M210 262 V200 M370 262 V170"/>
+      <path class="curve" d="M110 262 A50 50 0 0 1 210 262 A80 80 0 0 1 370 262 L470 162 L490 78"/>
+      <text x="58" y="245" class="dim">R<tspan dy="4" font-size="10">s</tspan></text>
+      <path class="guide" d="M50 252 H110"/>
+      <text x="132" y="198">R<tspan dy="4" font-size="10">SEI</tspan></text>
+      <text x="262" y="168">R<tspan dy="4" font-size="10">ct</tspan></text>
+      <text x="420" y="232">Warburg (45°)</text>
+      <text x="500" y="92" class="dim">blocking /</text>
+      <text x="500" y="108" class="dim">capacitive tail</text>
+      <text x="96" y="306" class="dim">← high frequency</text>
+      <text x="420" y="306" class="dim">low frequency →</text>
+    </svg>
+    <figcaption>Figure 1. Schematic only, not measured data. In real spectra the two semicircles often overlap into a single depressed arc.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 1. Common features of a Li-ion or Na-ion cell spectrum and their usual interpretation</caption>
+      <thead><tr><th>Feature</th><th>Usual interpretation</th><th>An increase over ageing suggests</th></tr></thead>
+      <tbody>
+        <tr><td><strong>High-frequency intercept</strong> (R<span class="sub">s</span>)</td><td>Ohmic resistance: electrolyte, separator, current collectors, contacts and leads.</td><td>Electrolyte depletion or decomposition, contact loss, current-collector corrosion, or a change in the test fixture.</td></tr>
+        <tr><td><strong>High-frequency semicircle</strong> (R<span class="sub">SEI</span>)</td><td>Ion transport through surface films: the anode SEI or the cathode–electrolyte interphase.</td><td>Interphase growth or a change in its composition, often with continued electrolyte consumption.</td></tr>
+        <tr><td><strong>Mid-frequency semicircle</strong> (R<span class="sub">ct</span>)</td><td>Interfacial charge transfer, in parallel with the double-layer capacitance.</td><td>Loss of electrochemically active area: particle cracking, loss of electronic contact, surface reconstruction or oxidation.</td></tr>
+        <tr><td><strong>45° region</strong> (Warburg)</td><td>Semi-infinite diffusion in the pore electrolyte and in the active particles.</td><td>Slower solid-state diffusion, or pores blocked by decomposition products.</td></tr>
+        <tr><td><strong>Steep low-frequency tail</strong></td><td>Finite-length diffusion or blocking behaviour, where charge accumulates rather than diffuses.</td><td>Interpret together with the Warburg region rather than on its own.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box note">
+    <p><strong>Assigning arcs to an electrode.</strong> A two-electrode measurement gives the sum of both electrode impedances plus the electrolyte. An arc cannot be assigned to the anode or cathode from a single full-cell spectrum. Use one of these:</p>
+    <ul>
+      <li>a three-electrode cell with a stable reference electrode, accepting that reference placement can itself introduce artefacts;</li>
+      <li>symmetric cells (cathode–cathode and anode–anode) assembled from harvested or matched electrodes;</li>
+      <li>distribution of relaxation times (DRT) analysis across states of charge, to follow which processes change with which electrode [5].</li>
+    </ul>
+    <p>In half cells the lithium or sodium metal counter electrode also contributes. Sodium metal in particular can add a large and time-dependent impedance that is easy to misattribute to the working electrode.</p>
+  </div>
+
+  <h2>3. Measurement protocol</h2>
+  <p>Most inconsistent EIS results come from uncontrolled measurement conditions. Write the following into the test plan, keep it fixed for the whole study, and record it with every spectrum.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Table 2. Protocol parameters and acceptance checks</caption>
+      <thead><tr><th>Parameter</th><th>What to fix and record</th><th>Check before accepting the spectrum</th></tr></thead>
+      <tbody>
+        <tr><td>State of charge</td><td>Target SOC or voltage, and how it was reached (for example a CC–CV step to a set voltage).</td><td>Same SOC, approached from the same direction, for every spectrum in a comparison.</td></tr>
+        <tr><td>Rest before measurement</td><td>A fixed rest time after the last current step.</td><td>Open-circuit voltage drift during the measurement small compared with the perturbation amplitude.</td></tr>
+        <tr><td>Temperature</td><td>A set point in a temperature chamber, and the measured value.</td><td>Same temperature for every spectrum in a comparison; report it.</td></tr>
+        <tr><td>Mode and amplitude</td><td>Potentiostatic or galvanostatic, and the amplitude (commonly 5–10 mV for potentiostatic EIS).</td><td>Linearity: repeating at half the amplitude should give the same spectrum within noise.</td></tr>
+        <tr><td>Frequency range and density</td><td>Start and end frequencies, and points per decade (for example 10).</td><td>The low-frequency end reaches the diffusion region needed for your question.</td></tr>
+        <tr><td>Fixture and leads</td><td>Cell holder, lead length and connection scheme; the same fixture throughout.</td><td>No inductive loop (points below the Z′ axis) that overlaps the first arc. Verify the instrument and leads periodically on a dummy cell of known values.</td></tr>
+        <tr><td>Data validity</td><td>Kramers–Kronig test on every spectrum [3, 4].</td><td>Residuals small and randomly distributed. Systematic residuals at low frequency indicate drift: discard or re-measure.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Equivalent-circuit fitting</h2>
+  <p>For the spectrum in Figure 1, a common starting model is:</p>
+  <p class="box"><span class="mono">R<span class="sub">s</span> – (R<span class="sub">SEI</span> ∥ CPE<span class="sub">1</span>) – (R<span class="sub">ct</span> ∥ CPE<span class="sub">2</span>) – W</span></p>
+  <p>The constant phase element (CPE) replaces an ideal capacitor because porous electrodes have distributed properties that depress the semicircles. Its exponent <em>n</em> equals 1 for an ideal capacitor; a fitted <em>n</em> well below 1, roughly under 0.7, often indicates that the arc contains more than one process.</p>
+  <h3>Rules for a defensible fit</h3>
+  <ol>
+    <li><strong>Choose the model before fitting, from physics.</strong> Each element must correspond to a process you can name. Adding elements always lowers the residual, so a better fit is not evidence that a process exists.</li>
+    <li><strong>Check identifiability.</strong> If two time constants are within about a decade of each other, their parameters are usually strongly correlated. Run DRT first to see how many processes the data actually resolve [5].</li>
+    <li><strong>Keep the model fixed across the series.</strong> Changing the circuit between cycle 1 and cycle 100 makes the trend uninterpretable.</li>
+    <li><strong>Report uncertainty.</strong> Give each parameter with its confidence interval, the goodness of fit and the weighting used (modulus weighting is common). A parameter with a relative error above about 20–30 % should not be interpreted.</li>
+    <li><strong>Normalise correctly.</strong> State whether resistances are in Ω or in Ω cm², and which area was used: geometric electrode area, not active-material surface area, unless stated.</li>
+    <li><strong>Inspect residuals, not only χ².</strong> Residuals with structure across frequency mean the model is missing a process.</li>
+  </ol>
+
+  <h2>5. Solid electrolytes</h2>
+  <p>For a solid electrolyte pellet between ion-blocking electrodes, EIS is used to measure ionic conductivity. At sufficiently high frequency or low temperature, bulk (grain) and grain-boundary contributions can appear as separate arcs; at room temperature they often merge, and measuring at low temperature or fitting with care is needed to separate them [6]. The total conductivity is σ = L / (R·A), from the pellet thickness L, the total ionic resistance R and the electrode area A. Report the relative density of the pellet and the measurement temperature, and use an Arrhenius series to give the activation energy.</p>
+
+  <h2>6. Worked examples</h2>
+  <h3>Quantifying an interface improvement</h3>
+  <p>In an electrospun antimony phosphate (SbPO₄) anode, the electrode design lowered the charge-transfer resistance about three-fold: from 211 to 75 Ω in lithium cells and from 290 to 92 Ω in sodium cells. Because the same model and measurement conditions were used for both electrodes, the change could be attributed to better access to the active surface rather than to a measurement difference (<a href="https://doi.org/10.1016/j.jallcom.2021.159317" target="_blank" rel="noopener">J. Alloys Compd. 2021</a>).</p>
+  <h3>Conductivity as a quality-control metric during scale-up</h3>
+  <p>When a two-step thermal process for Ta-doped LLZO garnet electrolyte was scaled to 250 g per batch, EIS conductivity (3.15 × 10⁻⁵ S cm⁻¹) was used alongside XRD phase purity to confirm that the scaled material was dense and cubic. Conductivity and phase purity together make a practical batch acceptance test (<a href="https://doi.org/10.3390/batteries9110554" target="_blank" rel="noopener">Batteries 2023</a>).</p>
+
+  <h2>7. Minimum reporting checklist</h2>
+  <p>Include these with any EIS result in a report or paper, so that the result can be reproduced and compared.</p>
+  <ul class="check">
+    <li>Cell type (half, full, symmetric, three-electrode), format, electrode areas and loadings.</li>
+    <li>State of charge and how it was set, rest time, temperature.</li>
+    <li>Potentiostatic or galvanostatic mode, amplitude, frequency range, points per decade.</li>
+    <li>Kramers–Kronig test result.</li>
+    <li>Nyquist plot on equal axes, plus the Bode plot.</li>
+    <li>Equivalent circuit, the physical meaning of each element, fitting software, weighting.</li>
+    <li>Fitted values with uncertainties, units and the normalisation area.</li>
+    <li>Number of cells measured, and the spread between them.</li>
+  </ul>
+
+  <section class="engage" aria-labelledby="eng-t">
+    <h2 id="eng-t">EIS analysis as a consulting project</h2>
+    <p>A typical EIS engagement starts from data you already have.</p>
+    <div class="two">
+      <div>
+        <h3>You provide</h3>
+        <ul>
+          <li>Raw spectra in your instrument's export format.</li>
+          <li>Cell build details and test history.</li>
+          <li>The question to answer, for example "why does resistance rise after 200 cycles?"</li>
+        </ul>
+      </div>
+      <div>
+        <h3>You receive</h3>
+        <ul>
+          <li>Data validation, and the spectra that should not be used.</li>
+          <li>A justified model with fitted parameters and uncertainties.</li>
+          <li>An interpretation linked to likely causes, and the experiments that would confirm them.</li>
+          <li>Where useful, the Python analysis scripts so your team can repeat it.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">Scope, timeline and a fixed quote are agreed in writing after the free first call. An NDA can be signed before any data is shared.</p>
+  </section>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>A. Ch. Lazanas, M. I. Prodromidis. Electrochemical impedance spectroscopy—a tutorial. <em>ACS Measurement Science Au</em> 3 (2023) 162–193. <a href="https://doi.org/10.1021/acsmeasuresciau.2c00070" target="_blank" rel="noopener">doi:10.1021/acsmeasuresciau.2c00070</a></li>
+    <li>M. Gaberšček. Understanding Li-based battery materials via electrochemical impedance spectroscopy. <em>Nature Communications</em> 12 (2021) 6513. <a href="https://doi.org/10.1038/s41467-021-26894-5" target="_blank" rel="noopener">doi:10.1038/s41467-021-26894-5</a></li>
+    <li>B. A. Boukamp. A linear Kronig–Kramers transform test for immittance data validation. <em>Journal of The Electrochemical Society</em> 142 (1995) 1885–1894. <a href="https://doi.org/10.1149/1.2044210" target="_blank" rel="noopener">doi:10.1149/1.2044210</a></li>
+    <li>M. Schönleber, D. Klotz, E. Ivers-Tiffée. A method for improving the robustness of linear Kramers–Kronig validity tests. <em>Electrochimica Acta</em> 131 (2014) 20–27. <a href="https://doi.org/10.1016/j.electacta.2014.01.034" target="_blank" rel="noopener">doi:10.1016/j.electacta.2014.01.034</a></li>
+    <li>T. H. Wan, M. Saccoccio, C. Chen, F. Ciucci. Influence of the discretization methods on the distribution of relaxation times deconvolution: implementing radial basis functions with DRTtools. <em>Electrochimica Acta</em> 184 (2015) 483–499. <a href="https://doi.org/10.1016/j.electacta.2015.09.097" target="_blank" rel="noopener">doi:10.1016/j.electacta.2015.09.097</a></li>
+    <li>P. Vadhva, J. Hu, M. J. Johnson, R. Stocker, et al. Electrochemical impedance spectroscopy for all-solid-state batteries: theory, methods and future outlook. <em>ChemElectroChem</em> 8 (2021) 1930–1947. <a href="https://doi.org/10.1002/celc.202100108" target="_blank" rel="noopener">doi:10.1002/celc.202100108</a></li>
+  </ol>
+
+  <section class="cta" aria-labelledby="cta-t">
+    <h2 id="cta-t">Have spectra you can't interpret with confidence?</h2>
+    <p>Describe the cell and the question in the request form. In a free first call I'll tell you what the data can and cannot answer, and whether a fit will help.</p>
+    <p><a class="btn" href="../#contact">Request a free consultation</a></p>
+  </section>
+
+  <p class="author"><strong>About the author.</strong> Diwakar Karuppiah, PhD, is a battery materials scientist and postdoctoral researcher at the University of Limerick, Ireland, with more than 10 years of hands-on research across six institutions in four countries. His work covers lithium-ion, sodium-ion, lithium–sulfur and solid-state cells, including EIS with equivalent-circuit fitting, and he has trained PhD and Master's students in EIS data analysis. <a href="../#publications">Publications</a></p>
+</article>
+
+<footer class="foot">
+  <a href="../">Home</a><a href="./">Insights</a><a href="../#contact">Consulting</a>
+  <p>© 2026 Diwakar Karuppiah</p>
+</footer>
+</body>
+</html>

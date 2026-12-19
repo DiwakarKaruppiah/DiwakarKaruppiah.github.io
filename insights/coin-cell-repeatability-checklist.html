@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Cell Results Not Repeatable? A Checklist | Diwakar Karuppiah, PhD</title>
+<meta name="description" content="Why do identical coin cells give different results? A technical checklist for lithium-ion and sodium-ion CR2032 cells: sources of variation, controls, acceptance checks, a per-cell build record and a minimum reporting checklist.">
+<meta name="author" content="Diwakar Karuppiah">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.diwakarkaruppiah.com/insights/coin-cell-repeatability-checklist.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Diwakar Karuppiah, PhD">
+<meta property="og:title" content="Coin cell results not repeatable? A checklist">
+<meta property="og:description" content="Sources of cell-to-cell variation, controls, acceptance checks and a minimum reporting checklist for coin cells.">
+<meta property="og:url" content="https://www.diwakarkaruppiah.com/insights/coin-cell-repeatability-checklist.html">
+<meta property="og:image" content="https://www.diwakarkaruppiah.com/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () { var d = document.documentElement, m = 'dark';
+    try { var s = localStorage.getItem('dk-theme'); if (s === 'light' || s === 'dark') m = s;
+      else if (s === 'system' && window.matchMedia) m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) {}
+    d.setAttribute('data-theme', m); })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Coin cell results not repeatable? A checklist",
+  "description": "Sources of cell-to-cell variation in lithium-ion and sodium-ion coin cells, controls, acceptance checks and a minimum reporting checklist.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": { "@id": "https://www.diwakarkaruppiah.com/#person", "@type": "Person", "name": "Diwakar Karuppiah", "url": "https://www.diwakarkaruppiah.com/" },
+  "publisher": { "@id": "https://www.diwakarkaruppiah.com/#person" },
+  "mainEntityOfPage": "https://www.diwakarkaruppiah.com/insights/coin-cell-repeatability-checklist.html",
+  "about": ["Coin cell", "CR2032", "Lithium-ion battery", "Sodium-ion battery", "Battery testing", "Reproducibility"],
+  "citation": [
+    "https://doi.org/10.1149/2.1171902jes",
+    "https://doi.org/10.1149/2.0691614jes",
+    "https://doi.org/10.1016/j.jpowsour.2020.227824"
+  ]
+}
+</script>
+<link rel="icon" href="../assets/logo/favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../"><img src="../assets/logo/favicon/favicon.svg" alt="">Diwakar Karuppiah, PhD</a>
+  <a class="btn" href="../#contact">Free consultation</a>
+</header>
+
+<article>
+  <p class="kicker"><a href="./">Insights</a> · Cell building · Technical note</p>
+  <h1>Coin cell results not repeatable? A checklist</h1>
+  <p class="lede">Four cells from the same electrode, four different capacities. Before concluding anything about the material, establish that the build and test are under control. This note lists the main sources of cell-to-cell variation, the control for each, and what to record so that results can be trusted and reproduced.</p>
+  <p class="meta">Diwakar Karuppiah, PhD · 19 December 2026 · about 10 minutes · Applies to Li-ion and Na-ion CR2032 half and full cells; most points also apply to small pouch cells</p>
+
+  <div class="box summary">
+    <h2 class="h-sm">Key points</h2>
+    <ul>
+      <li>Most coin-cell scatter comes from a few steps: <strong>active-mass determination, moisture, electrolyte amount, stack pressure and temperature</strong>. Control these first.</li>
+      <li>Define <strong>acceptance checks</strong> (for example open-circuit voltage after assembly and first-cycle efficiency) and exclusion rules <strong>before</strong> testing, not after seeing the results.</li>
+      <li>Report <strong>at least three cells per condition</strong> as mean and spread, with the areal loading, electrolyte amount and, for full cells, the N/P ratio [1–3].</li>
+      <li>If the build is under control and results still vary, the variation is probably in the <strong>material</strong>, which is when structural analysis and EIS become worth the effort.</li>
+    </ul>
+  </div>
+
+  <h2>1. Sources of variation and their controls</h2>
+  <p>Work through the table in order. The upper rows usually produce the largest differences.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Table 1. Main sources of cell-to-cell variation, controls and checks</caption>
+      <thead><tr><th>Source</th><th>Control</th><th>Check or record</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Active-mass determination</strong></td><td>Weigh every disc; subtract the mean mass of bare current-collector discs punched from the same foil; use a balance with resolution suited to the loading.</td><td>Record the mass per disc. Any error in active mass appears as the same relative error in specific capacity (mAh g⁻¹).</td></tr>
+        <tr><td><strong>Coating uniformity</strong></td><td>Punch discs from the uniform central region of the coating; discard edges.</td><td>Record the disc position and the areal loading (mg cm⁻²). Report the loading spread across the discs used.</td></tr>
+        <tr><td><strong>Electrode density and porosity</strong></td><td>Calender to a target thickness; measure it.</td><td>Record thickness and calculated porosity. Porosity changes wetting and rate capability.</td></tr>
+        <tr><td><strong>Moisture</strong></td><td>Dry electrodes under vacuum at a fixed time and temperature; transfer to the glovebox without air exposure.</td><td>Record drying conditions and the glovebox O₂ and H₂O readings on the day of assembly.</td></tr>
+        <tr><td><strong>Air-sensitive materials</strong></td><td>Store powders and electrodes under inert atmosphere or in a desiccator.</td><td>Record air-exposure time per batch. See Section 2.</td></tr>
+        <tr><td><strong>Electrolyte amount</strong></td><td>Dispense a fixed volume with a calibrated pipette.</td><td>Record volume in µL, and ideally the electrolyte-to-capacity ratio (µL mAh⁻¹). A large excess can mask electrolyte consumption that matters in practical cells.</td></tr>
+        <tr><td><strong>Wetting</strong></td><td>Fixed rest time between assembly and the first cycle.</td><td>Record the rest time; keep it identical across batches.</td></tr>
+        <tr><td><strong>Separator</strong></td><td>Same type and diameter; flat and centred, fully covering the electrode.</td><td>Visual check during assembly.</td></tr>
+        <tr><td><strong>Counter electrode</strong></td><td>Fresh, clean Li or Na metal of fixed diameter and thickness.</td><td>Record its source and preparation. Sodium metal can contribute a large, changing overpotential.</td></tr>
+        <tr><td><strong>Stack pressure</strong></td><td>Same spacer number and thickness and the same spring in every cell; same crimping pressure.</td><td>Record the stack. Inspect for leaks or deformation after crimping.</td></tr>
+        <tr><td><strong>Temperature</strong></td><td>Test in a temperature-controlled chamber.</td><td>Record the set point. Cells on an open bench follow room temperature.</td></tr>
+        <tr><td><strong>Test channel and holder</strong></td><td>Maintained holders and clean contacts; tester calibration current.</td><td>Record the channel. A worn holder adds resistance that resembles a material problem.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Example: when the variation comes from air exposure</h2>
+  <p>Some cathode materials change at the surface in air, and the effect appears mainly at high current. In Na₃V₂(PO₄)₃/C sodium-ion cathodes, air exposure reduced capacity retention at 20C from 77 % to 52 %. The cause was traced to a nanometre-thin surface layer in which vanadium had oxidised from V³⁺ towards V⁴⁺ (<a href="https://doi.org/10.1007/s10854-021-05969-5" target="_blank" rel="noopener">J. Mater. Sci.: Mater. Electron. 2021</a>).</p>
+  <p>The practical lesson: <strong>if high-rate results scatter more than low-rate results, check the handling history of the material</strong> before changing the composition.</p>
+
+  <h2>3. Acceptance checks and exclusion rules</h2>
+  <p>Decide these before testing and write them into the test plan. Excluding cells after seeing their performance biases the result.</p>
+  <ul class="check">
+    <li><strong>Open-circuit voltage after the wetting rest.</strong> Define the expected range for the chemistry. A cell far outside it usually has a build fault such as a short, poor contact or a leak.</li>
+    <li><strong>First-cycle behaviour.</strong> Define limits on first-cycle capacity and Coulombic efficiency relative to the batch median. Investigate cells outside them before including or excluding them.</li>
+    <li><strong>Documented faults only.</strong> Exclude a cell only for a recorded build or test fault, and report how many cells were excluded and why.</li>
+    <li><strong>Replicates.</strong> At least three cells per condition. Report the mean with the standard deviation (or the range for small n) and the number of cells.</li>
+  </ul>
+
+  <h2>4. Test protocol consistency</h2>
+  <ul class="check">
+    <li><strong>C-rate definition.</strong> State whether 1C is based on theoretical capacity or a measured reference capacity, and the value used.</li>
+    <li><strong>Formation.</strong> Identical formation cycles, voltage window, CC or CC–CV steps and rest periods for every cell in a comparison.</li>
+    <li><strong>Coulombic efficiency.</strong> If you compare small differences in efficiency, confirm that the tester's current accuracy is good enough to resolve them.</li>
+    <li><strong>Full cells.</strong> Report the N/P ratio (negative-to-positive areal capacity) and how it was determined [1, 2].</li>
+  </ul>
+
+  <h2>5. Per-cell build record</h2>
+  <p>A build record makes an outlier explainable. A spreadsheet with one row per cell is enough:</p>
+  <div class="table-wrap">
+    <table class="compact">
+      <caption>Table 2. Suggested fields for a per-cell build record</caption>
+      <thead><tr><th>Group</th><th>Fields</th></tr></thead>
+      <tbody>
+        <tr><td>Identity</td><td>Cell ID, date, operator, material and electrode batch</td></tr>
+        <tr><td>Electrode</td><td>Disc position, disc mass, active mass, areal loading, thickness</td></tr>
+        <tr><td>Build</td><td>Separator, electrolyte and volume, counter electrode, spacers and spring, glovebox O₂ and H₂O</td></tr>
+        <tr><td>Test</td><td>Rest time, OCV before testing, channel, temperature, protocol name and version</td></tr>
+        <tr><td>Outcome</td><td>First-cycle capacity and efficiency, included or excluded, and the reason</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>6. Minimum reporting checklist</h2>
+  <p>Include these in any report or paper based on coin-cell data, in line with published good-practice guidance [3].</p>
+  <ul class="check">
+    <li>Electrode composition (active : conductive additive : binder), areal loading (mg cm⁻²) and areal capacity (mAh cm⁻²), thickness or porosity.</li>
+    <li>Electrode and counter-electrode diameters; separator type.</li>
+    <li>Electrolyte composition and volume (µL), or µL mAh⁻¹.</li>
+    <li>For full cells: N/P ratio.</li>
+    <li>Voltage window, C-rate definition, formation protocol, temperature.</li>
+    <li>Number of cells, mean and spread, and any exclusions with reasons.</li>
+  </ul>
+
+  <div class="box note">
+    <p><strong>When the build is under control but results still vary,</strong> the variation is likely real and coming from the material: batch-to-batch differences in phase purity, particle size or surface chemistry. That is when XRD, XPS, electron microscopy and impedance measurements become worth the effort. See <a href="eis-nyquist-plot-lithium-ion.html">How to read an EIS Nyquist plot of a lithium-ion cell</a>.</p>
+  </div>
+
+  <section class="engage" aria-labelledby="eng-t">
+    <h2 id="eng-t">Reproducibility review as a consulting project</h2>
+    <p>A reproducibility review starts from your existing procedure and data.</p>
+    <div class="two">
+      <div>
+        <h3>You provide</h3>
+        <ul>
+          <li>Your assembly and test procedure, as written or as practised.</li>
+          <li>Cycling data for the cells that disagree, with their build details.</li>
+          <li>The decision the data has to support.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>You receive</h3>
+        <ul>
+          <li>The most likely sources of variation, ranked, with the evidence for each.</li>
+          <li>Changes to the procedure, and acceptance checks to add.</li>
+          <li>A build-record and reporting template for your team.</li>
+          <li>Where the material itself is the likely cause, the characterisation that would confirm it.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">Scope, timeline and a fixed quote are agreed in writing after the free first call. An NDA can be signed before any data is shared.</p>
+  </section>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>V. Murray, D. S. Hall, J. R. Dahn. A guide to full coin cell making for academic researchers. <em>Journal of The Electrochemical Society</em> 166 (2019) A329–A333. <a href="https://doi.org/10.1149/2.1171902jes" target="_blank" rel="noopener">doi:10.1149/2.1171902jes</a></li>
+    <li>B. R. Long, S. G. Rinaldo, K. G. Gallagher, D. W. Dees, et al. Enabling high-energy, high-voltage lithium-ion cells: standardization of coin-cell assembly, electrochemical testing, and evaluation of full cells. <em>Journal of The Electrochemical Society</em> 163 (2016) A2999–A3009. <a href="https://doi.org/10.1149/2.0691614jes" target="_blank" rel="noopener">doi:10.1149/2.0691614jes</a></li>
+    <li>J. Li, C. Arbizzani, S. Kjelstrup, J. Xiao, et al. Good practice guide for papers on batteries for the Journal of Power Sources. <em>Journal of Power Sources</em> 452 (2020) 227824. <a href="https://doi.org/10.1016/j.jpowsour.2020.227824" target="_blank" rel="noopener">doi:10.1016/j.jpowsour.2020.227824</a></li>
+  </ol>
+
+  <section class="cta" aria-labelledby="cta-t">
+    <h2 id="cta-t">Still can't get repeatable cells?</h2>
+    <p>Describe your cells and what you observe in the request form. In a free first call I'll tell you where the variation is most likely coming from, and whether a review would help.</p>
+    <p><a class="btn" href="../#contact">Request a free consultation</a></p>
+  </section>
+
+  <p class="author"><strong>About the author.</strong> Diwakar Karuppiah, PhD, is a battery materials scientist and postdoctoral researcher at the University of Limerick, Ireland. He builds coin cells (CR2032), single- and multi-layer pouch cells and 18650 cells, and has trained PhD and Master's students in coin- and pouch-cell assembly and glovebox safety at the University of Limerick and the University of Wisconsin–Madison. <a href="../#publications">Publications</a></p>
+</article>
+
+<footer class="foot">
+  <a href="../">Home</a><a href="./">Insights</a><a href="../#contact">Consulting</a>
+  <p>© 2026 Diwakar Karuppiah</p>
+</footer>
+</body>
+</html>
