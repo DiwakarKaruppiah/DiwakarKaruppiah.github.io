@@ -584,9 +584,10 @@
     </div>
 
     <div class="request" id="request">
-      <!-- The form posts to a form service (Formspree by default), which forwards each request to your inbox.
-           Your address never appears on the page. To activate it, put your form ID in action="…" (see README › Request form). -->
-      <form class="req-form" id="req-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+      <!-- The form posts to a form service (Web3Forms), which forwards each request to your inbox.
+           Your address never appears on the page. The access key below is public and only sends to the owner (see README › Request form). -->
+      <form class="req-form" id="req-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="830457ae-1493-47e5-84a5-23db9eb1153e">
         <h3 class="h3">Request a free consultation</h3>
         <div class="field"><label for="rq-name">Name</label><input id="rq-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="rq-mail">Your email <span class="small">(so I can reply)</span></label><input id="rq-mail" name="email" type="email" autocomplete="email" required></div>
@@ -618,9 +619,10 @@
           </div>
         </div>
         <div class="field"><label for="rq-msg">Describe the problem</label><textarea id="rq-msg" name="message" rows="5" required placeholder="Cell format, what you observe (e.g. fast capacity fade after 50 cycles), and what data you already have."></textarea></div>
-        <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hp" aria-hidden="true"><label>Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
         <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that my details are used only to reply to this request.</label>
-        <input type="hidden" name="_subject" value="Website consulting request">
+        <input type="hidden" name="subject" value="Website consulting request">
+        <input type="hidden" name="from_name" value="diwakarkaruppiah.com">
         <button class="btn btn-solid btn-lg" type="submit" id="rq-send">Send request</button>
         <p class="mono small rq-status" id="rq-status" role="status" aria-live="polite"></p>
         <p class="small rq-note">Please don't send confidential data in this first message. If needed, we can agree an NDA before sharing details.</p>

@@ -902,8 +902,8 @@
     });
     el.addEventListener('pointerleave', function () { clearTimeout(hoverT); });
   });
-  /* request form: posted with fetch to the form service, which forwards it by email.
-     The site never shows an address. Until a real form ID is set, nothing is sent. */
+  /* request form: posted with fetch to Web3Forms, which forwards it by email.
+     The site never shows an address; the access key in index.html can only send to the owner. */
   var form = $('#req-form'), rqStatus = $('#rq-status'), rqSend = $('#rq-send');
   function rqSay(msg, bad) { rqStatus.textContent = msg; rqStatus.classList.toggle('is-bad', !!bad); }
   form.addEventListener('submit', function (e) {
@@ -912,12 +912,13 @@
     $$('.field, .consent', form).forEach(function (f) { f.classList.remove('is-bad'); });
     bad.forEach(function (el) { el.closest('.field, .consent').classList.add('is-bad'); });
     if (bad.length) { rqSay('Please fill in the highlighted fields.', true); bad[0].focus(); return; }
-    if (form.elements._gotcha.value) return; /* spam bot */
-    if (/YOUR_FORM_ID/.test(form.action)) { rqSay('The request form is not connected yet (site owner: see README › Request form).', true); return; }
+    if (form.elements.botcheck.checked) return; /* spam bot */
     rqSend.disabled = true; rqSay('Sending…');
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
+        return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(r.status); });
+      })
+      .then(function () {
         form.reset();
         rqSay('Thank you! Your request was sent. I will reply by email.');
         showToast('Request sent');

@@ -96,14 +96,9 @@ Other fallback behaviour:
 
 Your email address is not shown anywhere on the site. Visitors fill in the form in section 11. A form service receives each submission and emails it to you, so the address stays private.
 
-To activate the form, one time:
+The form posts to [Web3Forms](https://web3forms.com) (free plan). The form's access key is the hidden `access_key` input in `index.html`. It is a public key: it can only send messages to the account owner, and the address never appears in the page. Spam protection: the hidden `botcheck` checkbox, plus Web3Forms' own filtering.
 
-1. Create a free account at [formspree.io](https://formspree.io) with the email address where you want to receive requests. The free plan allows 50 submissions a month and includes spam filtering.
-2. Create a new form and copy its ID (the `xxxxabcd` part of `https://formspree.io/f/xxxxabcd`).
-3. In `index.html`, replace `YOUR_FORM_ID` in `<form … action="https://formspree.io/f/YOUR_FORM_ID">` with that ID.
-4. Send yourself a test request from the live site and confirm the first email from Formspree.
-
-Until step 3 is done, the form checks the fields and then says that it is not connected yet. Nothing is sent.
+To change the receiving address or see past submissions, log in at app.web3forms.com. To use a different form, create it there and replace the `access_key` value.
 
 Other services work with the same markup, for example Web3Forms or Getform: change the `action` URL and the hidden field names to match their documentation.
 
@@ -131,7 +126,6 @@ Not yet measured: a Lighthouse audit and real-device phone tests.
 
 - Certificate titles and dates: the CV does not list the 31 certificates individually, so lightbox captions read "Certificate N of 31". To add titles, extend `certItems` in `main.js`.
 - The 13th National Conference on Solid State Ionics talk is labelled "Conference", because the CV does not say whether it was an oral or a poster.
-- [ADD: Formspree form ID]: the request form is inactive until it is set (see *Request form*).
 - Fact rule: every statement comes from `assets/Diwakar_Karuppiah_CV.pdf` or `data/publications.js`. Details from the old site that are not in the CV were removed (printer model, photoinitiators, shrinkage and density figures).
 
 ## Publish
