@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 378 406" role="img" aria-label="Diwakar Karuppiah logo" style="--d:#F2662B;--tick:#1FA84A">
+<title>Diwakar Karuppiah logo</title>
+<style>
+  .mark path { fill-rule: evenodd; stroke-width: 5; stroke-linejoin: round;
+               stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+  .t { fill: var(--tick, #1FA84A); stroke: var(--tick, #1FA84A); }
+  .d { fill: var(--d, #F2662B);    stroke: var(--d, #F2662B); }
+  .mark { transform-box: fill-box; transform-origin: 50% 60%; }
+  .shine { transform: translateX(-120%); }
+
+  .t { animation: draw 1.0s cubic-bezier(.65,0,.35,1) .1s forwards, fill .55s ease .95s forwards; }
+  .d { animation: draw 0.9s cubic-bezier(.65,0,.35,1) .45s forwards, fill .55s ease 1.2s forwards; }
+  .mark  { animation: pop .7s cubic-bezier(.34,1.56,.64,1) 1.55s both; }
+  .shine { animation: sweep 1.1s cubic-bezier(.45,0,.2,1) 1.9s forwards; }
+  @keyframes draw  { to { stroke-dashoffset: 0; } }
+  @keyframes fill  { to { fill-opacity: 1; stroke-width: 0; } }
+  @keyframes pop   { 0% { transform: scale(1); } 40% { transform: scale(1.045); } 100% { transform: scale(1); } }
+  @keyframes sweep { to { transform: translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mark path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
+    .mark, .shine { animation: none; }
+  }
+</style>
+<defs>
+  <clipPath id="dk-clip"><g transform="translate(34 82)"><path d="M0 0H120A85 85 0 0 1 120 170H0ZM46 42V128H118A43 43 0 0 0 118 42Z" fill-rule="evenodd"/><path d="M0 182H46V216C46 232 52 244 62 254C160 226 262 84 350 -52C286 92 190 268 62 326C20 300 0 262 0 220Z" fill-rule="evenodd"/></g></clipPath>
+  <linearGradient id="dk-shine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g class="mark">
+  <g transform="translate(34 82)">
+    <path class="t" pathLength="1" d="M0 182H46V216C46 232 52 244 62 254C160 226 262 84 350 -52C286 92 190 268 62 326C20 300 0 262 0 220Z"/>
+    <path class="d" pathLength="1" d="M0 0H120A85 85 0 0 1 120 170H0ZM46 42V128H118A43 43 0 0 0 118 42Z"/>
+  </g>
+  <g clip-path="url(#dk-clip)">
+    <rect class="shine" x="20" y="16" width="378" height="406" fill="url(#dk-shine)" transform-origin="center"/>
+  </g>
+</g>
+</svg>

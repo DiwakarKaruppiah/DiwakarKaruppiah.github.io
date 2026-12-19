@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 378 406" role="img" aria-label="Loading" style="--d:#F2662B;--tick:#1FA84A">
+<title>Loading</title>
+<style>
+  .mark path { fill-rule: evenodd; stroke-width: 5; stroke-linejoin: round;
+               stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; }
+  .t { fill: var(--tick, #1FA84A); stroke: var(--tick, #1FA84A); }
+  .d { fill: var(--d, #F2662B);    stroke: var(--d, #F2662B); }
+  .mark { transform-box: fill-box; transform-origin: 50% 60%; }
+  .shine { transform: translateX(-120%); }
+
+  .t { animation: loop 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  .d { animation: loop 2.8s cubic-bezier(.65,0,.35,1) .25s infinite; }
+  .shine { animation: sweepLoop 2.8s ease-in-out .25s infinite; }
+  @keyframes loop {
+    0%   { stroke-dashoffset: 1;  fill-opacity: 0; stroke-width: 5; }
+    38%  { stroke-dashoffset: 0;  fill-opacity: 0; stroke-width: 5; }
+    52%  { stroke-dashoffset: 0;  fill-opacity: 1; stroke-width: 0; }
+    80%  { stroke-dashoffset: 0;  fill-opacity: 1; stroke-width: 0; }
+    100% { stroke-dashoffset: -1; fill-opacity: 0; stroke-width: 5; }
+  }
+  @keyframes sweepLoop { 0%, 50% { transform: translateX(-120%); } 78%, 100% { transform: translateX(120%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mark path { animation: none; stroke-dashoffset: 0; fill-opacity: 1; stroke-width: 0; }
+    .shine { animation: none; }
+  }
+</style>
+<defs>
+  <clipPath id="dk-clip"><g transform="translate(34 82)"><path d="M0 0H120A85 85 0 0 1 120 170H0ZM46 42V128H118A43 43 0 0 0 118 42Z" fill-rule="evenodd"/><path d="M0 182H46V216C46 232 52 244 62 254C160 226 262 84 350 -52C286 92 190 268 62 326C20 300 0 262 0 220Z" fill-rule="evenodd"/></g></clipPath>
+  <linearGradient id="dk-shine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g class="mark">
+  <g transform="translate(34 82)">
+    <path class="t" pathLength="1" d="M0 182H46V216C46 232 52 244 62 254C160 226 262 84 350 -52C286 92 190 268 62 326C20 300 0 262 0 220Z"/>
+    <path class="d" pathLength="1" d="M0 0H120A85 85 0 0 1 120 170H0ZM46 42V128H118A43 43 0 0 0 118 42Z"/>
+  </g>
+  <g clip-path="url(#dk-clip)">
+    <rect class="shine" x="20" y="16" width="378" height="406" fill="url(#dk-shine)" transform-origin="center"/>
+  </g>
+</g>
+</svg>

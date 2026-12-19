@@ -1,25 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-mode="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diwakar Karuppiah, PhD – Battery Materials Scientist</title>
-<meta name="description" content="Diwakar Karuppiah, PhD – battery materials scientist at the University of Limerick working on lithium–sulfur, solid-state (LLZO), lithium-ion and sodium-ion batteries. 31 papers, 719 citations.">
-<meta name="keywords" content="battery materials scientist, lithium-sulfur, solid-state battery, LLZO, electrochemistry, University of Limerick, Bernal Institute, Diwakar Karuppiah">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diwakar Karuppiah, PhD — From atom to cell</title>
+<meta name="description" content="Independent battery consulting by Diwakar Karuppiah, PhD: failure and degradation analysis, EIS and cycling data analysis, materials characterisation and cell-building advice for lithium-ion, sodium-ion, lithium–sulfur, solid-state and magnesium batteries. First consultation free.">
+<meta name="keywords" content="battery consulting, battery consultant, sodium-ion battery, magnesium battery, battery degradation analysis, battery failure analysis, electrochemical data analysis, EIS fitting, battery materials scientist, lithium-sulfur, solid-state battery, LLZO, electrochemistry, University of Limerick, Bernal Institute, Diwakar Karuppiah">
 <meta name="author" content="Diwakar Karuppiah">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.diwakarkaruppiah.com/">
+<meta name="theme-color" id="meta-theme-color" content="#0b0f0d">
+<script>
+  /* Theme + capability tier, before first paint (classic script, no modules). */
+  (function () {
+    var d = document.documentElement, mode = 'dark';
+    d.classList.add('js');
+    try { var s = localStorage.getItem('dk-theme'); if (s === 'light' || s === 'dark' || s === 'system') mode = s; } catch (e) {}
+    var mq = window.matchMedia ? function (q) { return window.matchMedia(q).matches; } : function () { return false; };
+    var dark = mode === 'dark' || (mode === 'system' && mq('(prefers-color-scheme: dark)'));
+    d.setAttribute('data-theme', dark ? 'dark' : 'light');
+    d.setAttribute('data-theme-mode', mode);
+    var reduced = mq('(prefers-reduced-motion: reduce)');
+    var coarse = mq('(pointer: coarse)');
+    var w = Math.min(window.innerWidth, screen.width || window.innerWidth);
+    var c = navigator.connection || {};
+    var lowPower = c.saveData || /2g/.test(c.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4);
+    var gl = false;
+    try { var cv = document.createElement('canvas'); gl = !!(window.WebGLRenderingContext && (cv.getContext('webgl2') || cv.getContext('webgl'))); } catch (e) {}
+    var tier = (!gl || reduced || lowPower || (coarse && w < 760)) ? 'static' : ((coarse || w < 1100) ? 'lite' : 'full');
+    d.setAttribute('data-tier', tier);
+    if (tier === 'static') d.classList.add('no-3d');
+    if (reduced) d.classList.add('reduced');
+    try { if (!reduced && !sessionStorage.getItem('dk-intro')) d.classList.add('intro'); } catch (e) {}
+  })();
+</script>
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Diwakar Karuppiah, PhD – Battery Materials Scientist">
-<meta property="og:description" content="Lithium–sulfur, solid-state and Li/Na-ion battery research. Postdoctoral Researcher, University of Limerick.">
+<meta property="og:site_name" content="Diwakar Karuppiah, PhD">
+<meta property="og:title" content="Diwakar Karuppiah, PhD — From atom to cell">
+<meta property="og:description" content="I find out why batteries fail — and turn the cause into a fix. Battery materials scientist, University of Limerick.">
 <meta property="og:url" content="https://www.diwakarkaruppiah.com/">
-<meta property="og:image" content="https://www.diwakarkaruppiah.com/assets/headshot.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#070b12">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='16' width='46' height='32' rx='6' fill='none' stroke='%233ee08f' stroke-width='5'/><rect x='54' y='26' width='5' height='12' rx='2' fill='%233ee08f'/><path d='M31 20 22 34h8l-3 10 10-15h-8z' fill='%232dd4ef'/></svg>">
+<meta property="og:locale" content="en_IE">
+<meta property="og:image" content="https://www.diwakarkaruppiah.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diwakar Karuppiah, PhD — Battery Materials Scientist, University of Limerick">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diwakar Karuppiah, PhD — From atom to cell">
+<meta name="twitter:description" content="I find out why batteries fail — and turn the cause into a fix.">
+<meta name="twitter:image" content="https://www.diwakarkaruppiah.com/assets/og-card.png">
+<meta name="twitter:image:alt" content="Diwakar Karuppiah, PhD — Battery Materials Scientist">
+<link rel="icon" href="assets/logo/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/favicon/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo/favicon/apple-touch-icon.png">
+<link rel="manifest" href="assets/logo/favicon/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/blender-assets/images/s8-ring-poster.webp" type="image/webp">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,12 +67,13 @@
   "alternateName": ["K. Diwakar", "D. Karuppiah"],
   "honorificSuffix": "PhD",
   "jobTitle": "Postdoctoral Researcher – Battery Materials Scientist",
-  "worksFor": {"@type": "Organization", "name": "Bernal Institute, University of Limerick"},
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Limerick", "department": "Department of Physics & Bernal Institute"},
+  "worksFor": {"@type": "CollegeOrUniversity", "name": "University of Limerick"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Alagappa University"},
   "address": {"@type": "PostalAddress", "addressLocality": "Limerick", "addressCountry": "IE"},
-  "email": "mailto:diwakarkaruppiah92@gmail.com",
+  "makesOffer": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free first consultation", "itemOffered": {"@type": "Service", "name": "Battery consulting: failure analysis, electrochemical data analysis, characterisation interpretation, materials and cell-building advice"}},
   "url": "https://www.diwakarkaruppiah.com/",
-  "image": "https://www.diwakarkaruppiah.com/assets/headshot.jpg",
+  "image": "https://www.diwakarkaruppiah.com/assets/og-card.png",
   "knowsAbout": ["Lithium–sulfur batteries", "Solid-state batteries", "LLZO solid electrolytes", "Lithium-ion batteries", "Sodium-ion batteries", "Electrochemistry", "Battery materials"],
   "sameAs": [
     "https://www.linkedin.com/in/diwakar-karuppiah",
@@ -45,425 +85,628 @@
 </script>
 </head>
 <body>
+<canvas id="gl" class="gl" aria-hidden="true"></canvas>
 
-<nav class="nav" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top">DK<span>_</span>battery</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#lab">Lab</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#beyond">Beyond</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="btn primary cv" href="assets/Diwakar_Karuppiah_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-  </div>
-</nav>
+<!-- 00 · Preloader (first visit per session; skipped with reduced motion) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <img class="pre-loop" src="assets/logo/animated/logo-loader.svg" alt="" width="120" height="129">
+  <svg class="pre-mark" viewBox="20 16 378 406" width="120" height="129">
+    <g transform="translate(34 82)">
+      <path class="pm-d" pathLength="1" fill-rule="evenodd" d="M0 0H120A85 85 0 0 1 120 170H0ZM46 42V128H118A43 43 0 0 0 118 42Z"/>
+      <path class="pm-t" pathLength="1" fill-rule="evenodd" d="M0 182H46V216C46 232 52 244 62 254C160 226 262 84 350 -52C286 92 190 268 62 326C20 300 0 262 0 220Z"/>
+    </g>
+  </svg>
+</div>
 
-<header class="hero" id="top">
-  <div class="wrap top">
-    <div>
-      <span class="tag"><span class="dot"></span>Open to battery R&amp;D roles · Limerick, Ireland</span>
-      <h1 class="name-row"><span>Diwakar<br><span class="grad-text">Karuppiah</span>, PhD</span><img class="d-walker" src="assets/d-walk.webp" data-still="assets/d-walk-still.png" alt="" aria-hidden="true" width="240" height="240" title="Hi! I'm D."></h1>
-      <h2>Battery Materials Scientist</h2>
-      <p class="lead">I find out why battery electrodes and interfaces fail, then turn the cause into a materials or process fix. Lithium–sulfur, solid-state (LLZO), lithium-ion and sodium-ion, from powder to pouch cell.</p>
-      <div class="actions">
-        <a class="btn primary" href="assets/Diwakar_Karuppiah_CV.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
-        <a class="btn" href="https://www.linkedin.com/in/diwakar-karuppiah" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=a20CfDIAAAAJ" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9.5l4 2.4V17c0 1.7 3.1 3.5 7 3.5s7-1.8 7-3.5v-5.1l2-1.2V16h2V9.5z"/></svg>Google Scholar</a>
-        <a class="btn" href="mailto:diwakarkaruppiah92@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-      </div>
-      <div class="meta">
-        <span>📍 Bernal Institute, University of Limerick</span>
-        <span>🌍 India · Switzerland · USA · Ireland</span>
-      </div>
-    </div>
-    <div class="portrait">
-      <div class="ring"><img src="assets/headshot.jpg" alt="Portrait of Diwakar Karuppiah" width="640" height="640"></div>
-      <div class="battery" aria-hidden="true"><div class="cell"><div class="fill"></div></div>Li–S · solid-state · Na-ion</div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b class="grad-text" data-count="31">31</b><span>journal articles</span></div>
-      <div class="stat"><b class="grad-text" data-count="719">719</b><span>citations</span></div>
-      <div class="stat"><b class="grad-text" data-count="14">14</b><span>h-index</span></div>
-      <div class="stat"><b class="grad-text" data-count="20">20</b><span>verified peer reviews</span></div>
-      <div class="stat"><b class="grad-text" data-count="10" data-suffix="+">10+</b><span>years in battery R&amp;D</span></div>
-    </div>
+<!-- Page progress: the walking D (mascot walk frames) -->
+<div class="progress" id="progress" aria-hidden="true">
+  <span class="progress-bar"></span>
+  <img class="progress-d" src="assets/mascot/frames/walk-progress/walk_01.webp" alt="" width="42" height="40" decoding="async">
+</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#hero" aria-label="Diwakar Karuppiah — back to top">
+    <img class="brand-logo brand-light" src="assets/logo/svg/logo-brand.svg" alt="" width="28" height="30">
+    <img class="brand-logo brand-dark" src="assets/logo/svg/logo-brand-dark.svg" alt="" width="28" height="30">
+    <span class="brand-name">Diwakar Karuppiah</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#failure">Science</a>
+    <a href="#bench">Bench</a>
+    <a href="#cell">Cell</a>
+    <a href="#journey">Journey</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Consulting</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn palette-btn" type="button" id="palette-open" aria-label="Search the site (Ctrl+K)" title="Search · Ctrl K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    </button>
+    <button class="icon-btn theme-btn" type="button" id="theme-btn" aria-label="Theme: dark. Switch theme">
+      <svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ti ti-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <a class="btn btn-ghost btn-sm hide-sm" href="assets/Diwakar_Karuppiah_CV.pdf" download>CV</a>
+    <a class="btn btn-solid btn-sm cta-top" href="#contact">Free consultation</a>
+    <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
-<section id="about">
-  <div class="wrap">
-    <div class="kicker">// about</div>
-    <h2 class="section-title">From root cause to working cell</h2>
-    <div class="about-grid">
-      <div class="panel reveal">
-        <p>I'm a battery materials scientist with more than 10 years of hands-on research at six institutions in India, Switzerland, the USA and Ireland. My work starts where a cell loses capacity: I find the physical cause, such as a surface oxidation layer, a cation-disorder defect or a poor interface, and turn it into a synthesis or process fix.</p>
-        <p>I work across the full workflow: materials synthesis, electrode and solid-electrolyte processing, coin and multi-layer pouch cells, electrochemical testing and structural analysis. Today I develop lithium–sulfur cathodes at the <b>Bernal Institute, University of Limerick</b>.</p>
-        <p>Outside the lab I've taught a 100+ student engineering course, mentored PhD and Master's students, reviewed 20 manuscripts, and run NSF I-Corps customer discovery with industry.</p>
+<!-- Scale indicator -->
+<nav class="scale" id="scale" aria-label="Scale of the story">
+  <a href="#hero" data-scale="hero">Å</a>
+  <a href="#failure" data-scale="failure">nm</a>
+  <a href="#seeing" data-scale="seeing">µm</a>
+  <a href="#bench" data-scale="bench">mm</a>
+  <a href="#cell" data-scale="cell">cell</a>
+  <a href="#journey" data-scale="journey">world</a>
+</nav>
+
+<main id="main">
+
+<!-- 01 · HERO (Å) ================================================= -->
+<section class="hero" id="hero" data-bg="hero" aria-labelledby="hero-title">
+  <div class="hero-pin">
+    <div class="stage hero-stage" id="stage-hero" data-stage="hero">
+      <div class="stage-fallback">
+        <video class="fb-video hero-fb-a" muted playsinline loop preload="none" poster="assets/blender-assets/images/s8-ring-poster.webp" data-webm="assets/blender-assets/videos/s8-ring.webm" data-mp4="assets/blender-assets/videos/s8-ring.mp4" aria-hidden="true"></video>
+        <video class="fb-video hero-fb-b" muted playsinline loop preload="none" poster="assets/blender-assets/images/li2s-crystal-poster.webp" data-webm="assets/blender-assets/videos/li2s-crystal.webm" data-mp4="assets/blender-assets/videos/li2s-crystal.mp4" aria-hidden="true"></video>
       </div>
-      <div class="about-side">
-      <figure class="photo-card reveal">
-        <img src="assets/research/diwakar-crystal-models.jpg" alt="Diwakar Karuppiah holding ball-and-stick crystal structure models" loading="lazy" data-lb data-cap="Explaining crystal structures with ball-and-stick models, Empa, Switzerland">
-        <figcaption>Crystal structures in hand, Empa, Switzerland</figcaption>
+      <img class="stage-poster" src="assets/blender-assets/images/s8-ring-poster.webp" alt="" width="1280" height="1280" fetchpriority="high">
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Battery materials scientist · Limerick, Ireland</p>
+      <h1 id="hero-title" class="display">Diwakar Karuppiah, PhD</h1>
+      <p class="hero-line">I find out why batteries fail — and turn the cause into a fix.</p>
+      <a class="btn btn-solid btn-lg" href="#failure">Start the journey <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="hero-caption mono" aria-live="off"><span class="hc-a">S₈ · cyclooctasulfur</span><span class="hc-b">Li₂S · antifluorite crystal</span></p>
+  </div>
+</section>
+
+<!-- 02 · WHY BATTERIES FAIL (Å → nm) ================================ -->
+<section class="failure" id="failure" data-bg="failure" aria-labelledby="failure-title">
+  <div class="failure-pin">
+    <header class="sec-head">
+      <p class="sec-no mono">02 · Å → nm</p>
+      <h2 id="failure-title" class="display">Why batteries fail</h2>
+    </header>
+    <div class="failure-grid">
+      <figure class="fail-fig">
+        <div class="stage fail-stage" id="stage-passivation" data-stage="passivation">
+          <div class="stage-fallback">
+            <video class="fb-video" muted playsinline loop preload="none" poster="assets/blender-assets/images/li2s-passivation-poster.webp" data-webm="assets/blender-assets/videos/li2s-passivation.webm" data-mp4="assets/blender-assets/videos/li2s-passivation.mp4" aria-hidden="true"></video>
+          </div>
+          <img class="stage-poster" src="assets/blender-assets/images/li2s-passivation-poster.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+          <div class="hotspots" data-for="passivation">
+            <button class="hotspot" type="button" data-node="Passivation_Shell" style="--x:62%;--y:38%;--xf:0.62" aria-describedby="hs-p1"><span class="hs-dot"></span><span class="hs-tip" id="hs-p1" role="tooltip">Insulating Li₂S coats the particle; once the shell closes, the sulfur inside can no longer react.</span><span class="sr-only">Passivation shell</span></button>
+            <button class="hotspot" type="button" data-node="Block_L_a" style="--x:30%;--y:46%;--xf:0.30" aria-describedby="hs-p2"><span class="hs-dot"></span><span class="hs-tip" id="hs-p2" role="tooltip">Electrons (yellow) and Li⁺ ions (cyan) are both stopped at the shell, so capacity is lost.</span><span class="sr-only">Blocked transport</span></button>
+            <button class="hotspot" type="button" data-node="Carbon_2" style="--x:50%;--y:72%;--xf:0.50" aria-describedby="hs-p3"><span class="hs-dot"></span><span class="hs-tip" id="hs-p3" role="tooltip">The carbon host is there to carry electrons to the sulfur — the shell cuts it off.</span><span class="sr-only">Carbon host</span></button>
+          </div>
+        </div>
+        <figcaption><span class="mono tag">Li–S</span> Li₂S passivation blocks the sulfur cathode.</figcaption>
       </figure>
-      <div class="panel reveal">
-        <h3>Chemistries</h3>
-        <div class="chips" style="margin-bottom:18px">
-          <span class="chip g">Lithium–sulfur</span><span class="chip g">Li-organosulfur</span><span class="chip g">Solid-state (LLZO)</span>
-          <span class="chip g">Lithium-ion</span><span class="chip g">Sodium-ion</span><span class="chip">Mg-metal anodes</span><span class="chip">Supercapacitors</span>
+      <figure class="fail-fig">
+        <div class="stage fail-stage" id="stage-decomp" data-stage="decomp">
+          <div class="stage-fallback">
+            <video class="fb-video" muted playsinline loop preload="none" poster="assets/blender-assets/images/se-decomposition-poster.webp" data-webm="assets/blender-assets/videos/se-decomposition.webm" data-mp4="assets/blender-assets/videos/se-decomposition.mp4" aria-hidden="true"></video>
+          </div>
+          <img class="stage-poster" src="assets/blender-assets/images/se-decomposition-poster.webp" alt="" width="1920" height="720" loading="lazy" decoding="async">
+          <div class="hotspots" data-for="decomp">
+            <button class="hotspot" type="button" data-node="SE_2" style="--x:50%;--y:62%;--xf:0.50" aria-describedby="hs-d1"><span class="hs-dot"></span><span class="hs-tip" id="hs-d1" role="tooltip">A solid electrolyte is only stable inside a limited voltage window.</span><span class="sr-only">Solid electrolyte</span></button>
+            <button class="hotspot" type="button" data-node="Gas_s2_4" style="--x:52%;--y:30%;--xf:0.52" aria-describedby="hs-d2"><span class="hs-dot"></span><span class="hs-tip" id="hs-d2" role="tooltip">Outside it, the electrolyte breaks down where it touches the electrode and can release gas.</span><span class="sr-only">Gas evolution</span></button>
+            <button class="hotspot" type="button" data-node="C_s3_3" style="--x:82%;--y:56%;--xf:0.82" aria-describedby="hs-d3"><span class="hs-dot"></span><span class="hs-tip" id="hs-d3" role="tooltip">Products such as Li₂S, Li₃P and LiCl build up as a resistive layer that slows the ions.</span><span class="sr-only">Decomposition products</span></button>
+          </div>
         </div>
-        <h3>Funded projects</h3>
-        <div class="chips">
-          <span class="chip">MSCA PF 2026 (under review)</span><span class="chip">U.S. ONR Mini-MURI</span>
-          <span class="chip">Innosuisse</span><span class="chip">DST-SERB</span><span class="chip">NSF I-Corps</span>
-        </div>
-      </div>
-      </div>
+        <figcaption><span class="mono tag">Solid-state</span> Solid-electrolyte decomposition at the interface.</figcaption>
+      </figure>
+    </div>
+    <p class="failure-close display-sm">My work: diagnose the root cause, then engineer the material or process that fixes it.</p>
+  </div>
+</section>
+
+<!-- 03 · SEEING THE INVISIBLE (nm → µm) ============================= -->
+<section class="seeing" id="seeing" data-bg="seeing" aria-labelledby="seeing-title">
+  <div class="tem-pin">
+    <div class="tem-head">
+      <p class="sec-no mono">03 · nm → µm</p>
+      <h2 id="seeing-title" class="display">Seeing the invisible</h2>
+      <p class="lede">Zooming into one Li₂FeSiO₄ cathode particle wrapped in carbon made from eggshell membrane — <i>Energies</i> 2020.</p>
+    </div>
+    <div class="tem-zoom" id="tem-zoom">
+      <img data-z="0" src="assets/research/tem-1-100nm.jpg" alt="TEM image of Li₂FeSiO₄ particles, 100 nm scale" width="494" height="510" loading="lazy" decoding="async">
+      <img data-z="1" src="assets/research/tem-2-20nm.jpg" alt="TEM image of one carbon-coated particle, 20 nm scale" width="491" height="509" loading="lazy" decoding="async">
+      <img data-z="2" src="assets/research/tem-3-10nm.jpg" alt="TEM image of the particle edge with its carbon shell, 10 nm scale" width="506" height="508" loading="lazy" decoding="async">
+      <img data-z="3" src="assets/research/tem-4-lattice.jpg" alt="High-resolution TEM showing lattice fringes" width="227" height="227" loading="lazy" decoding="async">
+      <img data-z="4" src="assets/research/tem-5-saed.jpg" alt="Selected-area electron diffraction pattern" width="1024" height="1024" loading="lazy" decoding="async">
+      <div class="scalebar mono" aria-hidden="true"><span class="sb-line"></span><span class="sb-label" id="sb-label">100 nm</span></div>
+    </div>
+    <ol class="tem-steps mono" aria-label="Zoom levels">
+      <li>100 nm · particles</li><li>20 nm · one coated particle</li><li>10 nm · carbon shell</li><li>Lattice · rows of atoms</li><li>Diffraction · the crystal's fingerprint</li>
+    </ol>
+  </div>
+
+  <div class="sem-block wrap">
+    <h3 class="h3">Three materials under the SEM <span class="mono hint">— move over an image to magnify</span></h3>
+    <div class="sem-tri">
+      <figure class="sem" data-skills="sem">
+        <div class="lens-box"><img src="assets/research/llzo-sem-hi.jpg" alt="SEM of sintered Ta-doped LLZO grains and pores" width="1024" height="888" loading="lazy" decoding="async"><span class="lens" aria-hidden="true"></span></div>
+        <figcaption><b>Ta-LLZO</b> sintered ceramic grains</figcaption>
+      </figure>
+      <figure class="sem" data-skills="sem">
+        <div class="lens-box"><img src="assets/research/nvp-sem.jpg" alt="SEM of carbon-coated Na₃V₂(PO₄)₃ particles" width="661" height="623" loading="lazy" decoding="async"><span class="lens" aria-hidden="true"></span></div>
+        <figcaption><b>Na₃V₂(PO₄)₃/C</b> cathode particles</figcaption>
+      </figure>
+      <figure class="sem" data-skills="sem electrospinning">
+        <div class="lens-box"><img src="assets/research/sbpo4-sem.jpg" alt="SEM panels comparing electrospun carbon-coated SbPO₄ fibres with bare SbPO₄" width="1400" height="734" loading="lazy" decoding="async"><span class="lens" aria-hidden="true"></span></div>
+        <figcaption><b>C@SbPO₄</b> electrospun fibres vs bare SbPO₄</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="rootcause wrap" data-skills="tem">
+    <figure class="rc-img">
+      <img src="assets/research/nvp-tem.jpg" alt="TEM of a carbon-coated Na₃V₂(PO₄)₃ particle with a thin surface layer" width="660" height="666" loading="lazy" decoding="async" data-lightbox data-cap="Carbon-coated Na₃V₂(PO₄)₃ particle (TEM)">
+    </figure>
+    <div class="rc-copy">
+      <p class="mono kicker">Root cause · Na₃V₂(PO₄)₃/C</p>
+      <p class="rc-num display"><span>77%</span><span class="rc-arrow" aria-hidden="true">→</span><span>52%</span></p>
+      <p>20C capacity retention fell from 77% to 52%. The cause was not the bulk material but a nanometre-thin V³⁺/V⁴⁺ surface oxidation layer.</p>
     </div>
   </div>
 </section>
 
-<section id="journey">
-  <div class="wrap">
-    <div class="kicker">// journey</div>
-    <h2 class="section-title">Where I've worked</h2>
-    <p class="section-sub">From Karaikudi to Limerick: seven places, four countries, more than ten years of battery research. Watch the tour or click any pin.</p>
-    <div class="journey reveal">
-      <div class="map-box">
-        <svg class="map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="World map with the places Diwakar has worked">
-          <defs>
-            <pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".8"/></pattern>
-            <radialGradient id="pinGlow"><stop offset="0" stop-color="#3ee08f" stop-opacity=".55"/><stop offset="1" stop-color="#3ee08f" stop-opacity="0"/></radialGradient>
-            <linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#3ee08f"/><stop offset="1" stop-color="#2dd4ef"/></linearGradient>
-          </defs>
-          <path class="land" d=""/>
-          <path class="land-edge" d=""/>
-          <g class="routes"></g>
-          <g class="pins"></g>
-        </svg>
-        <div class="map-hud mono"><span class="hud-coord"></span></div>
-        <div class="map-ctrl">
-          <button class="mbtn m-world" aria-label="Show the whole world" title="Whole world">&#9711;</button>
-          <button class="mbtn m-prev" aria-label="Previous place">&#8592;</button>
-          <button class="mbtn m-play" aria-label="Pause tour">&#10074;&#10074;</button>
-          <button class="mbtn m-next" aria-label="Next place">&#8594;</button>
+<!-- 04 · WHAT I WORK ON =========================================== -->
+<section class="work wrap" id="work" data-bg="work" aria-labelledby="work-title">
+  <header class="sec-head">
+    <p class="sec-no mono">04 · chemistries</p>
+    <h2 id="work-title" class="display">What I work on</h2>
+  </header>
+  <ol class="work-list">
+    <li class="work-row" data-skills="cnt">
+      <h3><button class="work-toggle" type="button" aria-expanded="true" aria-controls="w1"><span class="wr-no mono">01</span><span class="wr-title">Lithium–sulfur &amp; organosulfur</span><span class="wr-sub mono">now · Limerick</span><span class="wr-plus" aria-hidden="true"></span></button></h3>
+      <div class="work-body" id="w1">
+        <div class="wb-text">
+          <p>Flexible lithium–organosulfur batteries that do more than store energy, built for soft robots (U.S. ONR Mini-MURI).</p>
+          <p>A scalable liquid organosulfur cathode design for high-energy lithium-metal cells.</p>
+          <p>Now: sustainable porous carbon hosts and carbon-cloth cathodes for lithium–sulfur, alongside magnesium battery studies.</p>
+          <p class="mono small">Manuscripts in preparation</p>
         </div>
-      </div>
-      <aside class="stop-card" aria-live="polite">
-        <div class="stop-photo"><img alt="" src="assets/headshot.jpg"></div>
-        <div class="stop-body">
-          <div class="stop-meta mono"></div>
-          <h3 class="stop-place"></h3>
-          <div class="stop-org"></div>
-          <div class="stop-role"></div>
-          <ul class="stop-points"></ul>
-        </div>
-      </aside>
-    </div>
-    <div class="stop-chips" role="tablist" aria-label="Places"></div>
-  </div>
-</section>
-
-<section id="research">
-  <div class="wrap">
-    <div class="kicker">// research</div>
-    <h2 class="section-title">What I work on</h2>
-    <p class="section-sub">Four lines of work: two published, two in progress.</p>
-    <div class="cards">
-      <article class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg></div>
-        <h3>Lithium–sulfur cathodes</h3>
-        <div class="where">University of Limerick · 2026–now</div>
-        <p>Sustainable carbon hosts and new cathode architectures that aim to get more of the sulfur working. More to share once the results are published.</p>
-        <span class="metric">In progress · poster at IBRC 2026</span>
-      </article>
-      <article class="card reveal has-img">
-        <img class="card-img" src="assets/research/llzo-4-gyroids.jpg" alt="3D-printed LLZO gyroid scaffolds" loading="lazy" data-lb data-cap="3D-printed Ta-LLZO gyroid and lattice scaffolds (vat photopolymerization), Empa">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M8 4v16M16 4v16" opacity=".5"/></svg></div>
-        <h3>Solid-state electrolytes</h3>
-        <div class="where">Empa, Switzerland · 2021–2022</div>
-        <p>Ta-doped LLZO garnet: a two-step thermal process for dense, phase-pure cubic electrolyte, scaled up for manufacturing, and vat-photopolymerization 3D printing of porous and dense architectures.</p>
-        <span class="metric">250 g / batch · 3.15 × 10⁻⁵ S cm⁻¹</span>
-      </article>
-      <article class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18c3-8 6 4 9-4s5 2 7-6"/></svg></div>
-        <h3>Flexible batteries for soft robots</h3>
-        <div class="where">UPenn &amp; UW–Madison · 2022–2025</div>
-        <p>What if a battery could store energy <i>and</i> move? Soft, flexible lithium–organosulfur batteries for soft robotics. The full story will follow publication.</p>
-        <span class="metric">In progress · ECS 2025</span>
-      </article>
-      <article class="card reveal has-img">
-        <img class="card-img" src="assets/research/nvp-strip.jpg" alt="Colour change of the solution during Na3V2(PO4)3 synthesis" loading="lazy" data-lb data-cap="Colour change during Na₃V₂(PO₄)₃ synthesis, Alagappa University">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M11 10v4"/></svg></div>
-        <h3>Li-ion &amp; Na-ion electrodes</h3>
-        <div class="where">Alagappa University &amp; SSN · 2015–2021</div>
-        <p>Li₂FeSiO₄, Na₃V₂(PO₄)₃, Co-LiNiO₂, VPO₄, GeO₂ and SbPO₄ electrodes, plus silicon anodes made from solar-wafer waste. I traced a fall in 20C retention (77% → 52%) to a nanometre-thin V³⁺/V⁴⁺ surface layer.</p>
-        <span class="metric">~3× lower charge-transfer resistance (SbPO₄)</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="lab">
-  <div class="wrap">
-    <div class="kicker">// lab stories</div>
-    <h2 class="section-title">Inside the lab</h2>
-    <p class="section-sub">Real photos and microscopy from my experiments. Each story plays by itself; pause it or step through with the arrows.</p>
-    <div class="story-tabs" role="tablist" aria-label="Lab stories"></div>
-    <div class="player reveal" tabindex="0" aria-roledescription="carousel">
-      <div class="stage" aria-live="polite"></div>
-      <div class="story-side">
-        <div class="step-count mono"></div>
-        <h3 class="step-title"></h3>
-        <p class="step-text"></p>
-        <div class="progress" aria-hidden="true"></div>
-        <div class="controls">
-          <button class="ctrl prev" aria-label="Previous step">&#8592;</button>
-          <button class="ctrl play" aria-label="Pause">&#10074;&#10074;</button>
-          <button class="ctrl next" aria-label="Next step">&#8594;</button>
-          <a class="paper-link" target="_blank" rel="noopener"></a>
+        <div class="wb-media">
+          <video class="work-video" muted playsinline loop preload="none" poster="assets/video/cnt-rolling.jpg" data-mp4="assets/video/cnt-rolling.mp4" width="1280" height="720" aria-label="A carbon-nanotube electrode being rolled"></video>
         </div>
       </div>
-    </div>
-
-    <div class="teaser reveal">
-      <video src="assets/video/cnt-rolling.mp4" poster="assets/video/cnt-rolling.jpg" muted loop playsinline preload="none" aria-label="Animation of a graphene sheet rolling into a carbon nanotube"></video>
-      <div class="teaser-text">
-        <div class="kicker">// coming soon</div>
-        <h3>A battery that moves</h3>
-        <p>Carbon, rolled up at the nanoscale, and a battery that does more than store energy. This is what I'm working on now. The full story will be here once it's published.</p>
-        <span class="mono muted-s">Animation: my own Blender render of a graphene sheet rolling into a nanotube</span>
+    </li>
+    <li class="work-row" data-skills="xrd eis">
+      <h3><button class="work-toggle" type="button" aria-expanded="false" aria-controls="w2"><span class="wr-no mono">02</span><span class="wr-title">Solid-state</span><span class="wr-sub mono">garnet LLZO</span><span class="wr-plus" aria-hidden="true"></span></button></h3>
+      <div class="work-body" id="w2" hidden>
+        <div class="wb-text">
+          <p>A two-step thermal process for dense, phase-pure cubic Ta-doped LLZO, scaled from lab batches to <b>250 g per batch</b>.</p>
+          <p>Ionic conductivity <b class="mono">3.15 × 10⁻⁵ S cm⁻¹</b> by EIS — <i>Batteries</i> 2023.</p>
+        </div>
+        <div class="wb-media"><img src="assets/research/llzo-cell-schematic.jpg" alt="Schematic of a lithium-metal cell with a Ta-LLZO ceramic electrolyte" width="1200" height="561" loading="lazy" decoding="async" data-lightbox data-cap="Lithium-metal cell with a Ta-LLZO ceramic electrolyte"></div>
       </div>
-    </div>
+    </li>
+    <li class="work-row" data-skills="electrospinning eis">
+      <h3><button class="work-toggle" type="button" aria-expanded="false" aria-controls="w3"><span class="wr-no mono">03</span><span class="wr-title">Sodium-ion</span><span class="wr-sub mono">NASICON · SbPO₄</span><span class="wr-plus" aria-hidden="true"></span></button></h3>
+      <div class="work-body" id="w3" hidden>
+        <div class="wb-text">
+          <p>NASICON Na₃V₂(PO₄)₃ cathodes and electrospun SbPO₄ anodes.</p>
+          <p>A carbon-coated fibre design cut charge-transfer resistance about 3-fold: <b class="mono">211 → 75 Ω</b> in Li cells and <b class="mono">290 → 92 Ω</b> in Na cells — <i>J. Alloys Compd.</i> 2021.</p>
+        </div>
+        <div class="wb-media"><img src="assets/research/sbpo4-schematic.jpg" alt="Schematic of the electrospinning and carbonisation route to C@SbPO₄ anodes" width="1600" height="900" loading="lazy" decoding="async" data-lightbox data-cap="Electrospinning route to C@SbPO₄ anodes"></div>
+      </div>
+    </li>
+    <li class="work-row">
+      <h3><button class="work-toggle" type="button" aria-expanded="false" aria-controls="w4"><span class="wr-no mono">04</span><span class="wr-title">Lithium-ion</span><span class="wr-sub mono">cathodes · Si anodes</span><span class="wr-plus" aria-hidden="true"></span></button></h3>
+      <div class="work-body" id="w4" hidden>
+        <div class="wb-text">
+          <p>Resolved Fe²⁺/Fe³⁺ instability and Fe/Li antisite disorder in Li₂FeSiO₄ cathodes.</p>
+          <p>Co-doped LiNiO₂ as a 3-in-1 electrode for lithium-ion, sodium-ion and supercapacitors.</p>
+          <p>Silicon anodes made from the waste of solar-wafer cutting — a circular route for high-purity silicon.</p>
+        </div>
+        <div class="wb-media"><img src="assets/research/lnco-3in1.jpg" alt="Co-doped LiNiO₂ used as one electrode in three device types" width="1184" height="584" loading="lazy" decoding="async" data-lightbox data-cap="Co-doped LiNiO₂: one electrode for Li-ion, Na-ion and supercapacitors"></div>
+      </div>
+    </li>
+  </ol>
+</section>
 
-    <h3 class="gallery-title">Gallery</h3>
-    <div class="gallery-filters">
-      <button class="gf on" data-g="all">All</button>
-      <button class="gf" data-g="solid">Solid-state</button>
-      <button class="gf" data-g="li">Li-ion</button>
-      <button class="gf" data-g="na">Na-ion</button>
-      <button class="gf" data-g="art">Graphical abstracts</button>
+<!-- 05 · STORIES FROM THE BENCH (mm) ================================= -->
+<section class="bench" id="bench" data-bg="bench" aria-labelledby="bench-title">
+  <div class="bench-pin">
+    <header class="bench-head wrap">
+      <div>
+        <p class="sec-no mono">05 · mm</p>
+        <h2 id="bench-title" class="display">Stories from the bench</h2>
+      </div>
+      <div class="bench-tabs" role="tablist" aria-label="Bench stories" id="bench-tabs"></div>
+    </header>
+    <div class="bench-viewport" id="bench-viewport" tabindex="0" aria-label="Bench story steps. Use the left and right arrow keys to step, Space to play or pause.">
+      <ol class="bench-track" id="bench-track"></ol>
     </div>
-    <div class="gallery">
-      <figure data-g="solid"><img src="assets/research/llzo-4-gyroids.jpg" alt="3D-printed gyroid scaffolds" loading="lazy" data-lb data-cap="3D-printed Ta-LLZO gyroid and lattice scaffolds"><figcaption>3D-printed gyroid scaffolds</figcaption></figure>
-      <figure data-g="solid"><img src="assets/research/llzo-8-sintered.jpg" alt="Sintered LLZO discs on a ruler" loading="lazy" data-lb data-cap="Printed LLZO discs before and after sintering: 34 vol% shrinkage"><figcaption>Sintered discs: 34 vol% shrinkage</figcaption></figure>
-      <figure data-g="solid"><img src="assets/research/llzo-sem-hi.jpg" alt="SEM image of sintered LLZO" loading="lazy" data-lb data-cap="SEM of sintered 3D-printed Ta-LLZO"><figcaption>SEM of sintered LLZO</figcaption></figure>
-      <figure data-g="art solid"><img src="assets/research/llzo-cell-schematic.jpg" alt="Solid-state lithium metal battery schematic" loading="lazy" data-lb data-cap="Concept: high-energy solid-state lithium-metal battery with a 3D-structured solid electrolyte"><figcaption>Solid-state Li-metal battery concept</figcaption></figure>
-      <figure data-g="na"><img src="assets/research/nvp-tem.jpg" alt="TEM of a Na3V2(PO4)3 particle" loading="lazy" data-lb data-cap="TEM of a carbon-coated Na₃V₂(PO₄)₃ particle"><figcaption>Na₃V₂(PO₄)₃ particle (TEM)</figcaption></figure>
-      <figure data-g="na"><img src="assets/research/nvp-sem.jpg" alt="SEM of Na3V2(PO4)3 powder" loading="lazy" data-lb data-cap="SEM of Na₃V₂(PO₄)₃ powder"><figcaption>Na₃V₂(PO₄)₃ powder (SEM)</figcaption></figure>
-      <figure data-g="na li"><img src="assets/research/sbpo4-sem.jpg" alt="SEM of electrospun SbPO4 fibres" loading="lazy" data-lb data-cap="Electrospun fibres (a, b), carbon-coated C@SbPO₄ (c, d) and bare SbPO₄ (e, f)"><figcaption>Electrospun SbPO₄ fibres</figcaption></figure>
-      <figure data-g="li"><img src="assets/research/tem-4-lattice.jpg" alt="Lattice fringes in TEM" loading="lazy" data-lb data-cap="Lattice fringes of Li₂FeSiO₄ (HR-TEM, 5 nm scale)"><figcaption>Atomic lattice (HR-TEM)</figcaption></figure>
-      <figure data-g="li"><img src="assets/research/tem-5-saed.jpg" alt="Electron diffraction pattern" loading="lazy" data-lb data-cap="Selected-area electron diffraction of Li₂FeSiO₄"><figcaption>Electron diffraction</figcaption></figure>
-      <figure data-g="art li na"><img src="assets/research/geo2-ballmill.jpg" alt="Ball-milling schematic for GeO2@W@C" loading="lazy" data-lb data-cap="Graphical abstract: ball-milled GeO₂@W@C anode (ACS Appl. Energy Mater. 2021)"><figcaption>GeO₂@W@C by ball milling</figcaption></figure>
-      <figure data-g="art li na"><img src="assets/research/lnco-3in1.jpg" alt="3-in-1 electrode concept" loading="lazy" data-lb data-cap="Co-doped LiNiO₂: one electrode for Li-ion, Na-ion and supercapacitors (Int. J. Energy Res. 2020)"><figcaption>3-in-1 electrode: Li, Na, supercap</figcaption></figure>
-      <figure data-g="art na li"><img src="assets/research/sbpo4-schematic.jpg" alt="Electrospinning route for SbPO4" loading="lazy" data-lb data-cap="Graphical abstract: electrospun C@SbPO₄ anode for Li- and Na-ion batteries (J. Alloys Compd. 2021)"><figcaption>Electrospinning route</figcaption></figure>
+    <div class="bench-foot wrap">
+      <button class="icon-btn" type="button" id="bench-play" aria-label="Play the stories"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+      <div class="bench-meter" aria-hidden="true"><span id="bench-meter"></span></div>
+      <p class="mono small" id="bench-count" aria-live="polite"></p>
     </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="kicker">// experience</div>
-    <h2 class="section-title">Career timeline</h2>
-    <p class="section-sub">Five research positions after my PhD, across four countries.</p>
-    <div class="timeline">
-      <div class="tl-item now reveal">
-        <div class="tl-head"><h3>Postdoctoral Researcher</h3><span class="tl-date">Jan 2026 – Present</span></div>
-        <div class="tl-org">University of Limerick – Dept. of Physics &amp; Bernal Institute</div>
-        <div class="tl-place">Limerick, Ireland · Group of Dr David McNulty</div>
-        <ul>
-          <li><b>Next-generation Li–S cathodes</b> on sustainable carbon hosts (poster, IBRC 2026)</li>
-          <li>Electrolyte and anode studies for lithium–sulfur and magnesium batteries</li>
-          <li>Multi-layer pouch cells; operando Raman training (SS-BAT Facility); Anton Paar SAXS workshop</li>
-          <li>Applicant, MSCA Postdoctoral Fellowship 2026 “BATTRACE” (under review)</li>
-        </ul>
+<!-- 06 · INSIDE THE CELL ============================================ -->
+<section class="cell" id="cell" data-bg="cell" aria-labelledby="cell-title">
+  <div class="cell-pin">
+    <div class="cell-copy">
+      <p class="sec-no mono">06 · cell</p>
+      <h2 id="cell-title" class="display">Inside the cell</h2>
+      <p class="lede" id="cell-lede">A solid-state lithium-metal cell. Scroll to pull the layers apart; drag to turn it.</p>
+      <div class="seg" role="radiogroup" aria-label="Cell chemistry" id="cell-mode">
+        <button type="button" role="radio" aria-checked="true" data-mode="solid">Solid-state</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="lis">Lithium–sulfur</button>
       </div>
-      <div class="tl-item reveal">
-        <div class="tl-head"><h3>Research Associate</h3><span class="tl-date">Oct 2023 – Dec 2025</span></div>
-        <div class="tl-org">University of Wisconsin–Madison – Mechanical Engineering</div>
-        <div class="tl-place">Madison, WI, USA · Assoc. Prof. James Pikul, with Prof. Ray Baughman (UT Dallas) · ONR Mini-MURI</div>
-        <ul>
-          <li><b>Flexible lithium–organosulfur batteries for soft robotics</b> (results in preparation)</li>
-          <li>Carbon-nanotube electrodes and new electrolytes; presented at the 248th ECS Meeting, 2025</li>
-          <li>Taught a mechanical engineering course to 100+ students; 2-month research visit to UT Dallas</li>
-        </ul>
+      <div class="cell-ctrls">
+        <button class="btn btn-ghost btn-sm" type="button" id="cell-explode" aria-pressed="false">Explode</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cell-flow" aria-pressed="false">Charge</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="cell-reset">Reset view</button>
       </div>
-      <div class="tl-item reveal">
-        <div class="tl-head"><h3>Postdoctoral Researcher</h3><span class="tl-date">Oct 2022 – Sep 2023</span></div>
-        <div class="tl-org">University of Pennsylvania – Singh Center for Nanotechnology</div>
-        <div class="tl-place">Philadelphia, PA, USA · Assoc. Prof. James Pikul</div>
-        <ul>
-          <li><b>High-energy organosulfur liquid cathodes</b> for lithium-metal cells (in preparation)</li>
-          <li>Electrolyte design and protective coatings for lithium metal</li>
-          <li>NSF I-Corps: led the team pitch and ran 15+ customer-discovery interviews</li>
-        </ul>
-      </div>
-      <div class="tl-item reveal">
-        <div class="tl-head"><h3>Postdoctoral Researcher</h3><span class="tl-date">Oct 2021 – Sep 2022</span></div>
-        <div class="tl-org">Empa – Swiss Federal Laboratories for Materials Science and Technology</div>
-        <div class="tl-place">Dübendorf, Switzerland · Dr Gurdial Blugan · Innosuisse project</div>
-        <ul>
-          <li><b>Ta-doped LLZO scaled to 250 g per batch</b>, dense and phase-pure cubic (<i>Batteries</i> 2023)</li>
-          <li>Vat-photopolymerization (DLP) and FDM 3D printing of solid electrolytes (<i>J. Mater. Chem. A</i> 2025)</li>
-          <li>Poster at Swiss Battery Days (31 Aug 2022)</li>
-        </ul>
-      </div>
-      <div class="tl-item reveal">
-        <div class="tl-head"><h3>Senior Research Fellow</h3><span class="tl-date">Jan 2021 – Sep 2021</span></div>
-        <div class="tl-org">SSN College of Engineering – Research Centre</div>
-        <div class="tl-place">Chennai, India · Dr K. Aravinth</div>
-        <ul><li>Li-ion anodes made from solar-wafer silicon waste; effect of wafer grain orientation on performance</li></ul>
-      </div>
-      <div class="tl-item reveal">
-        <div class="tl-head"><h3>PhD Researcher &amp; DST-SERB Project Assistant</h3><span class="tl-date">Aug 2015 – Jul 2021</span></div>
-        <div class="tl-org">Alagappa University – Department of Physics</div>
-        <div class="tl-place">Karaikudi, India · Prof. M. Sivakumar</div>
-        <ul><li>Cathodes and anodes for Li-ion and Na-ion batteries; 30+ conference contributions; co-chair of ANSEA-2019</li></ul>
-      </div>
+      <p class="mono small cell-flow-note" id="cell-flow-note" aria-live="polite">Discharging: Li⁺ moves from the anode to the cathode.</p>
     </div>
-    <div class="edu">
-      <div class="panel reveal"><h3>PhD in Physics</h3><p>Alagappa University, 2015–2021<br>An Exhaustive Exploration of Widespread Positive and Negative Electrodes for High Performance Secondary Batteries</p></div>
-      <div class="panel reveal"><h3>MSc in Physics</h3><p>Alagappa University, 2012–2014<br>CeO₂-filled polymer electrolytes for Li-ion batteries</p></div>
-      <div class="panel reveal"><h3>BSc in Physics</h3><p>Alagappa Government Arts College, 2009–2012</p></div>
+    <div class="stage cell-stage" id="stage-cell" data-stage="cell">
+      <div class="stage-fallback cell-css" aria-hidden="true">
+        <div class="cc-stack">
+          <span class="cc-l cc-al"></span><span class="cc-l cc-cath"></span><span class="cc-l cc-se"></span><span class="cc-l cc-li"></span><span class="cc-l cc-cu"></span>
+        </div>
+      </div>
+      <svg class="cell-leaders" id="cell-leaders" aria-hidden="true"></svg>
+      <ul class="cell-labels mono" id="cell-labels">
+        <li data-layer="al">Current collector · Al</li>
+        <li data-layer="cath" data-solid="Cathode · NMC + LLZO" data-lis="Cathode · S in carbon host">Cathode · NMC + LLZO</li>
+        <li data-layer="se" data-solid="Solid electrolyte · Ta-LLZO" data-lis="Separator + liquid electrolyte">Solid electrolyte · Ta-LLZO</li>
+        <li data-layer="li">Anode · lithium metal</li>
+        <li data-layer="cu">Current collector · Cu</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="beyond">
-  <div class="wrap">
-    <div class="kicker">// beyond the bench</div>
-    <h2 class="section-title">Teaching, talks &amp; training</h2>
-    <p class="section-sub">Science is also about sharing it: in a lecture hall, at a poster board and through constant learning.</p>
-    <div class="moments">
-      <figure class="moment reveal"><img src="assets/people/teaching-3.jpg" alt="Diwakar lecturing in a lecture theatre at UW–Madison" loading="lazy" data-lb data-cap="Teaching a mechanical engineering course to 100+ students, University of Wisconsin–Madison"><figcaption><b>Teaching at UW–Madison</b><span>Mechanical engineering course, 100+ students</span></figcaption></figure>
-      <figure class="moment reveal"><img src="assets/people/teaching-1.jpg" alt="Working through axial-deformation equations on the projector" loading="lazy" data-lb data-cap="Working through axial deformation problems live in class (UW–Madison)"><figcaption><b>Solving it live</b><span>Axial deformation, step by step</span></figcaption></figure>
-      <figure class="moment reveal"><img src="assets/people/empa-poster-1.jpg" alt="Diwakar at his poster at Empa" loading="lazy" data-lb data-cap="Presenting the 3D-printed Ta-LLZO poster, Swiss Battery Days 2022 (Empa)"><figcaption><b>Swiss Battery Days 2022</b><span>Poster on 3D-printed Ta-LLZO electrolytes</span></figcaption></figure>
-      <figure class="moment reveal"><img src="assets/people/empa-poster-3.jpg" alt="Diwakar discussing his poster at Empa" loading="lazy" data-lb data-cap="Discussing the poster with visitors, Swiss Battery Days 2022 (Empa)"><figcaption><b>Talking science</b><span>Poster discussion at Empa</span></figcaption></figure>
+<!-- 07 · THE JOURNEY (world) ======================================== -->
+<section class="journey" id="journey" data-bg="journey" aria-labelledby="journey-title">
+  <div class="journey-grid wrap">
+    <div class="globe-col">
+      <div class="globe-sticky">
+        <div class="stage globe-stage" id="stage-globe" data-stage="globe">
+          <svg class="flatmap" id="flatmap" viewBox="0 0 1000 497" role="img" aria-label="World map with the six places on the journey"><path class="fm-land" d=""/><g class="fm-arcs"></g><g class="fm-pins"></g></svg>
+        </div>
+        <p class="mono small globe-now" id="globe-now" aria-live="polite"></p>
+      </div>
     </div>
-    <div class="train-grid">
-      <div class="panel reveal"><h3>RECENT TRAINING</h3>
-        <ul class="train">
-          <li><b>SAXS Applications &amp; Analysis Workshop</b><span>Anton Paar · University of Limerick · Sep 2026</span></li>
-          <li><b>Operando Raman &amp; solid-state cell handling</b><span>SS-BAT Facility, University of Limerick · 2026</span></li>
-          <li><b>How to Research and Write Using Generative AI Tools</b><span>LinkedIn Learning · Sep 2023 · Research skills, writing, AI</span></li>
-          <li><b>NSF I-Corps customer discovery</b><span>University of Pennsylvania · 15+ interviews</span></li>
-          <li><b>Modeling of Battery Materials</b><span>COMSOL Switzerland</span></li>
-        </ul>
-      </div>
-      <div class="panel reveal cert-panel"><h3>31 CONFERENCE &amp; WORKSHOP CERTIFICATES</h3>
-        <p class="muted-s">From my PhD years in India, 2014–2020. Hover to pause, click to enlarge.</p>
-        <div class="cert-marquee"><div class="cert-track"></div></div>
-      </div>
+    <div class="journey-col">
+      <header class="sec-head">
+        <p class="sec-no mono">07 · world</p>
+        <h2 id="journey-title" class="display">Six institutions, four countries</h2>
+      </header>
+      <ol class="stops" id="stops">
+        <li class="stop" data-stop="0" data-ll="-8.57,52.67">
+          <p class="mono stop-meta">2026 – now · Limerick, Ireland</p>
+          <h3 class="h3">University of Limerick</h3>
+          <p class="stop-role">Postdoctoral Researcher · Department of Physics &amp; Bernal Institute, group of Dr David McNulty</p>
+          <ul><li>Training in operando Raman and solid-state cell handling at the SS-BAT Facility.</li><li>Applicant for the MSCA Postdoctoral Fellowship 2026 “BATTRACE” on operando diagnosis of solid-state Li–S failure (under review).</li></ul>
+        </li>
+        <li class="stop" data-stop="1" data-ll="-89.40,43.07">
+          <p class="mono stop-meta">2023 – 2025 · Madison, USA</p>
+          <h3 class="h3">University of Wisconsin–Madison</h3>
+          <p class="stop-role">Research Associate · Mechanical Engineering · U.S. ONR Mini-MURI</p>
+          <ul><li>Taught a mechanical engineering course on stress, strain and applied problem-solving to an auditorium class of 100+ students.</li><li>Built the collaboration between the Pikul (electrochemistry) and Baughman (CNT yarns) groups, including a 2-month research visit to UT Dallas.</li></ul>
+          <div class="lecture-stack" aria-label="Teaching at UW–Madison">
+            <figure class="lec lec-a">
+              <img src="assets/wisconsin/lecture-01.jpg" alt="Lecturing at UW–Madison, with handwritten axial-deformation equations projected on the screen" width="1400" height="1050" loading="lazy" decoding="async" data-lightbox data-lb-group="lecture" data-cap="Axial deformation, worked live on the projector — UW–Madison">
+              <figcaption class="mono">01 · Axial deformation</figcaption>
+            </figure>
+            <figure class="lec lec-b">
+              <img src="assets/wisconsin/lecture-02.jpg" alt="Writing a worked solution under the document camera at the lecture desk" width="1400" height="1050" loading="lazy" decoding="async" data-lightbox data-lb-group="lecture" data-cap="Writing out a solution under the document camera — UW–Madison">
+              <figcaption class="mono">02 · Document camera</figcaption>
+            </figure>
+            <figure class="lec lec-c">
+              <img src="assets/wisconsin/lecture-03.jpg" alt="Standing at the lecture desk below projected problem notes" width="1050" height="1400" loading="lazy" decoding="async" data-lightbox data-lb-group="lecture" data-cap="At the lecture desk — UW–Madison">
+              <figcaption class="mono">03 · 100+ students</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="stop" data-stop="2" data-ll="-75.19,39.95">
+          <p class="mono stop-meta">2022 – 2023 · Philadelphia, USA</p>
+          <h3 class="h3">University of Pennsylvania</h3>
+          <p class="stop-role">Postdoctoral Researcher · Singh Center for Nanotechnology, group of Assoc. Prof. James Pikul</p>
+          <ul><li>NSF I-Corps: led the team pitch and ran 15+ customer-discovery interviews.</li><li>Protective coatings for lithium metal.</li></ul>
+        </li>
+        <li class="stop" data-stop="3" data-ll="8.62,47.40">
+          <p class="mono stop-meta">2021 – 2022 · Dübendorf, Switzerland</p>
+          <h3 class="h3">Empa</h3>
+          <p class="stop-role">Postdoctoral Researcher · Laboratory for High Performance Ceramics, Dr Gurdial Blugan · Innosuisse project</p>
+          <ul><li>Designed heat-treatment profiles from TGA-DSC data.</li><li>3D-printed Ni-rich cathode electrodes alongside the LLZO electrolyte.</li></ul>
+        </li>
+        <li class="stop" data-stop="4" data-ll="80.22,12.75">
+          <p class="mono stop-meta">2021 · Chennai, India</p>
+          <h3 class="h3">SSN College of Engineering</h3>
+          <p class="stop-role">Senior Research Fellow · supervisor Dr K. Aravinth</p>
+          <ul><li>Linked PV-grade silicon wafer orientation — (100), (110), (111) — to alloying-anode performance.</li><li>Free-standing electrodes for energy storage.</li></ul>
+        </li>
+        <li class="stop" data-stop="5" data-ll="78.78,10.07">
+          <p class="mono stop-meta">2009 – 2021 · Karaikudi, India</p>
+          <h3 class="h3">Alagappa University</h3>
+          <p class="stop-role">BSc, MSc and PhD in Physics · supervisor Prof. M. Sivakumar</p>
+          <ul><li>Project Assistant on a DST-SERB project on sodium-battery electrodes, 2017–2020.</li><li>Chair and co-chair of the international workshop ANSEA-2019 (4–6 Mar 2019).</li></ul>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="kicker">// toolkit</div>
-    <h2 class="section-title">Skills</h2>
-    <p class="section-sub">Hands-on with every step from powder to tested cell.</p>
-    <div class="skills">
-      <div class="panel reveal"><h3>ELECTROCHEMISTRY</h3><div class="chips">
-        <span class="chip">EIS + circuit fitting</span><span class="chip">Cyclic voltammetry</span><span class="chip">GCD &amp; rate</span><span class="chip">GITT</span><span class="chip">LSV</span><span class="chip">Arrhenius conductivity</span></div></div>
-      <div class="panel reveal"><h3>CELL BUILDING</h3><div class="chips">
-        <span class="chip">CR2032 coin cells</span><span class="chip">Multi-layer pouch cells</span><span class="chip">18650</span><span class="chip">Flexible cells</span><span class="chip">Slurry &amp; tape casting</span><span class="chip">Glovebox</span></div></div>
-      <div class="panel reveal"><h3>CHARACTERISATION</h3><div class="chips">
-        <span class="chip">XRD</span><span class="chip">SAXS</span><span class="chip">Raman (operando)</span><span class="chip">XPS</span><span class="chip">SEM/EDX</span><span class="chip">TEM</span><span class="chip">BET</span><span class="chip">NMR</span><span class="chip">TGA/DSC</span><span class="chip">FT-IR</span></div></div>
-      <div class="panel reveal"><h3>SYNTHESIS &amp; PROCESSING</h3><div class="chips">
-        <span class="chip">Solid-state</span><span class="chip">Sol-gel</span><span class="chip">Hydrothermal</span><span class="chip">Electrospinning</span><span class="chip">ALD</span><span class="chip">Sputtering</span><span class="chip">3D printing (DLP/FDM)</span><span class="chip">Sintering</span></div></div>
-      <div class="panel reveal"><h3>SOFTWARE</h3><div class="chips">
-        <span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">OriginLab</span><span class="chip">COMSOL</span><span class="chip">SolidWorks</span><span class="chip">SAXSanalysis</span><span class="chip">LaTeX</span></div></div>
-      <div class="panel reveal"><h3>PROFESSIONAL</h3><div class="chips">
-        <span class="chip">Project delivery</span><span class="chip">Quality control</span><span class="chip">Technical reporting</span><span class="chip">Grant writing</span><span class="chip">Teaching</span><span class="chip">Mentoring</span><span class="chip">Peer review</span></div></div>
+<!-- 08 · TALKS, TRAINING & SERVICE ================================== -->
+<section class="talks wrap" id="talks" data-bg="talks" aria-labelledby="talks-title">
+  <header class="sec-head">
+    <p class="sec-no mono">08 · voice</p>
+    <h2 id="talks-title" class="display">Teaching, talks &amp; training</h2>
+    <p class="lede">The teaching sits with its place on the journey — Madison. Here: talks, certificates and review work.</p>
+  </header>
+  <ol class="talk-list">
+    <li><time class="mono" datetime="2026-09-09">9 Sep 2026</time><p><span class="tk-kind mono">Poster</span> Irish Battery Research Conference, Bernal Institute, Limerick</p><p class="tk-title">Dual-percolation synergy: bridging electronic access and ionic mobility in bimodal carbon cloth Li–S cathodes</p></li>
+    <li><time class="mono" datetime="2025-10-12">12–16 Oct 2025</time><p><span class="tk-kind mono">Talk</span> 248th ECS Meeting</p><p class="tk-title">Balancing Li₂S dissolution and self-discharge in lithium–organosulfur batteries via deep eutectic solvent concentration</p></li>
+    <li><time class="mono" datetime="2022-08-31">31 Aug 2022</time><p><span class="tk-kind mono">Poster</span> Swiss Battery Days</p><p class="tk-title">3D printed Ta-LLZO solid electrode for high energy density lithium batteries using digital light processing (DLP)</p></li>
+    <li><time class="mono" datetime="2019-12-11">11–14 Dec 2019</time><p><span class="tk-kind mono">Oral</span> International Conference on Sustainable Energy and Green Technology (SEGT 2019), Bangkok</p></li>
+    <li><time class="mono" datetime="2019-12-16">16–18 Dec 2019</time><p><span class="tk-kind mono">Conference</span> 13th National Conference on Solid State Ionics, IIT Roorkee</p></li>
+  </ol>
+
+  <div class="certs">
+    <div class="certs-head">
+      <h3 class="h3">31 conference &amp; workshop certificates</h3>
+    </div>
+    <div class="ring-scene" id="ring-scene" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Certificates. Use left and right arrow keys to turn, Enter to open.">
+      <div class="ring" id="ring"></div>
     </div>
   </div>
+
+  <p class="service"><span class="mono kicker">Peer review</span> 20 verified reviews of 15 manuscripts (Web of Science, 2022–2025) for <i>Batteries</i>, <i>Materials</i>, <i>Electronic Materials</i>, <i>Coatings</i>, <i>Sensors</i>, <i>Electronics</i>, <i>Applied System Innovation</i> and <i>Energy Storage Materials</i>; also a reviewer for <i>Journal of Energy Storage</i>, <i>Materials Letters</i>, <i>Energy Strategy Reviews</i> and <i>Renewable Energy Focus</i>.</p>
 </section>
 
-<section id="publications">
-  <div class="wrap">
-    <div class="kicker">// publications</div>
-    <h2 class="section-title">31 journal articles · 2 book chapters</h2>
-    <p class="section-sub">Published as K. Diwakar or D. Karuppiah. Full profile on
-      <a href="https://scholar.google.com/citations?user=a20CfDIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>,
-      <a href="https://orcid.org/0000-0001-8586-2619" target="_blank" rel="noopener">ORCID</a> and
-      <a href="https://www.webofscience.com/wos/author/rid/HGC-4894-2022" target="_blank" rel="noopener">Web of Science</a>.</p>
-    <div class="pub-tools">
-      <input id="pub-search" type="search" placeholder="Search title, journal or author…" aria-label="Search publications">
-      <button class="filter on" data-f="all">All</button>
-      <button class="filter" data-f="first">First author</button>
-      <button class="filter" data-f="2025">2025</button>
-      <button class="filter" data-f="2023">2023</button>
-      <button class="filter" data-f="2022">2022</button>
-      <button class="filter" data-f="2021">2021</button>
-      <button class="filter" data-f="older">≤ 2020</button>
-      <span class="pub-count" id="pub-count"></span>
-    </div>
-    <div class="pubs" id="pub-list"></div>
-    <button class="btn more" id="pub-more">Show all 31 articles ↓</button>
+<!-- 09 · TOOLKIT ==================================================== -->
+<section class="toolkit wrap" id="toolkit" data-bg="toolkit" aria-labelledby="toolkit-title">
+  <header class="sec-head">
+    <p class="sec-no mono">09 · toolkit</p>
+    <h2 id="toolkit-title" class="display">The toolkit</h2>
+    <p class="lede">Hover or focus a tile to light up where it shows up on this page.</p>
+  </header>
+  <div class="chips" role="group" aria-label="Filter the toolkit" id="tk-filters"></div>
+  <div class="ptable" id="ptable"></div>
+  <p class="mono small tk-seen" id="tk-seen" aria-live="polite"></p>
+</section>
 
-    <div class="books">
-      <h3 class="kicker" style="margin-bottom:12px">// book chapters · Elsevier 2022</h3>
-      <div class="pubs">
-        <article class="pub"><div class="yr">2022</div><div>
-          <p class="t">Recent advancements in carbon/sulfur electrode nanocomposites for lithium–sulfur batteries</p>
-          <p class="a">P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi, M. Sivakumar</p>
-          <div class="j"><i>Lithium-Sulfur Batteries: Materials, Challenges and Applications</i> p. 225 · <a href="https://doi.org/10.1016/B978-0-323-91934-0.00008-9" target="_blank" rel="noopener">doi:10.1016/B978-0-323-91934-0.00008-9</a></div></div></article>
-        <article class="pub"><div class="yr">2022</div><div>
-          <p class="t">Graphene–sulfur nanohybrids for cathodes in lithium–sulfur batteries</p>
-          <p class="a">P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi, M. Sivakumar</p>
-          <div class="j"><i>Lithium-Sulfur Batteries: Materials, Challenges and Applications</i> p. 315 · <a href="https://doi.org/10.1016/B978-0-323-91934-0.00013-2" target="_blank" rel="noopener">doi:10.1016/B978-0-323-91934-0.00013-2</a></div></div></article>
+<!-- 10 · PUBLICATIONS =============================================== -->
+<section class="pubs wrap" id="publications" data-bg="pubs" aria-labelledby="pubs-title">
+  <header class="sec-head">
+    <p class="sec-no mono">10 · record</p>
+    <h2 id="pubs-title" class="display">Publications</h2>
+  </header>
+  <dl class="stats" id="stats">
+    <div><dt>Journal articles</dt><dd data-count="31">31</dd></div>
+    <div><dt>First-author</dt><dd data-count="9">9</dd></div>
+    <div><dt>Book chapters</dt><dd data-count="2">2</dd></div>
+    <div><dt>Citations</dt><dd data-count="719">719</dd></div>
+    <div><dt>h-index</dt><dd data-count="14">14</dd></div>
+    <div><dt>i10-index</dt><dd data-count="19">19</dd></div>
+  </dl>
+  <p class="mono small stats-note">Google Scholar, Dec 2026</p>
+  <figure class="pub-chart">
+    <canvas id="pub-chart" width="900" height="220" role="img" aria-label="Bar chart of journal articles per year"></canvas>
+    <figcaption class="mono small">Articles per year</figcaption>
+  </figure>
+  <div class="pub-tools">
+    <label class="search"><span class="sr-only">Search publications</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" id="pub-search" placeholder="Search titles, journals, co-authors (try Li2S, LLZO, NVP)" autocomplete="off">
+    </label>
+    <div class="chips" role="group" aria-label="Filter publications" id="pub-filters"></div>
+  </div>
+  <p class="mono small" id="pub-count" aria-live="polite"></p>
+  <ol class="pub-list" id="pub-list"></ol>
+  <button class="btn btn-ghost" type="button" id="pub-more" hidden>Show all</button>
+  <p class="profiles">
+    <a href="https://scholar.google.com/citations?user=a20CfDIAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+    <a href="https://orcid.org/0000-0001-8586-2619" target="_blank" rel="noopener">ORCID 0000-0001-8586-2619 ↗</a>
+    <a href="https://www.webofscience.com/wos/author/rid/HGC-4894-2022" target="_blank" rel="noopener">Web of Science HGC-4894-2022 ↗</a>
+  </p>
+</section>
+
+<!-- 11 · CONSULTING + CONTACT ======================================= -->
+<section class="contact" id="contact" data-bg="contact" aria-labelledby="contact-title">
+  <div class="contact-grid wrap">
+    <header class="offer-head">
+      <p class="sec-no mono">11 · consulting</p>
+      <h2 id="contact-title" class="display">Let's build better batteries.</h2>
+      <p class="lede">Independent battery consulting: I find out <b>why your cells or materials underperform</b>, then tell you what to change. The <b>first consultation is free</b>. We look at your problem together, and I say honestly whether I can help.</p>
+      <a class="btn btn-solid jump-form" href="#request">Request a free consultation <span aria-hidden="true">↓</span></a>
+
+      <div class="offer-meta">
+        <div class="who">
+          <h3 class="mono kicker">Who it's for</h3>
+          <ul>
+            <li><b>Battery start-ups &amp; SMEs</b> developing cells or new chemistries</li>
+            <li><b>Materials suppliers</b>: cathode, anode, electrolyte or carbon makers who must prove performance in a real cell</li>
+            <li><b>Industry R&amp;D and QA teams</b> who want an independent second opinion on their test data</li>
+            <li><b>Research groups &amp; funded projects</b> that need battery expertise or a collaborator</li>
+          </ul>
+        </div>
+        <div class="chem">
+          <h3 class="mono kicker">Chemistries I cover</h3>
+          <dl>
+            <div><dt>Lithium-ion</dt><dd>Ni-rich layered oxides, Li₂FeSiO₄ and other polyanionic cathodes, silicon anodes</dd></div>
+            <div><dt>Sodium-ion</dt><dd>NASICON Na₃V₂(PO₄)₃, P2-layered oxides, alloy-type anodes such as SbPO₄</dd></div>
+            <div><dt>Lithium–sulfur</dt><dd>Sulfur and organosulfur cathodes, carbon hosts, liquid catholytes; also Na–S and Mg–S</dd></div>
+            <div><dt>Solid-state</dt><dd>Garnet Ta-LLZO electrolytes, lithium-metal anodes, interfaces</dd></div>
+            <div><dt>Magnesium</dt><dd>Mg-metal anodes and Mg–S cells</dd></div>
+            <div><dt>Also</dt><dd>Supercapacitors and redox-flow batteries</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="offer">
+      <h3 class="mono kicker">Problems I can help with</h3>
+      <ol class="problems">
+        <li>
+          <p class="pb-q">“Our cells lose capacity faster than they should.”</p>
+          <p class="pb-what"><b>Failure &amp; degradation analysis.</b> I trace the fade to its cause (electrode, electrolyte, interface or test protocol) using your cycling, impedance and post-mortem data.</p>
+          <p class="pb-get"><span class="mono">You get</span> a root-cause report with the evidence, and the next experiments to run.</p>
+        </li>
+        <li>
+          <p class="pb-q">“We have EIS and cycling data, but no clear story.”</p>
+          <p class="pb-what"><b>Electrochemical data analysis.</b> Equivalent-circuit fitting of EIS, plus CV, rate, GITT and ionic-conductivity (Arrhenius) analysis. Python scripts that read your battery tester's files directly.</p>
+          <p class="pb-get"><span class="mono">You get</span> fitted models, clear figures and scripts your team can reuse.</p>
+        </li>
+        <li>
+          <p class="pb-q">“The material looks good on paper but fails in a cell.”</p>
+          <p class="pb-what"><b>Materials &amp; characterisation.</b> Reading XRD, SEM/EDX, TEM, XPS, Raman, BET and SAXS results, and linking phase purity, defects, surface layers and porosity to performance.</p>
+          <p class="pb-get"><span class="mono">You get</span> what the data shows, what it rules out and what to change.</p>
+        </li>
+        <li>
+          <p class="pb-q">“We need to make it at scale, or build test cells we can trust.”</p>
+          <p class="pb-what"><b>Process &amp; cell-building advice.</b> Synthesis routes and heat-treatment design, scale-up, slurry and coating, coin, pouch and 18650 cell assembly, and test protocols.</p>
+          <p class="pb-get"><span class="mono">You get</span> a process or test plan your team can run.</p>
+        </li>
+      </ol>
+      <div class="mascot-box" id="mascot-box">
+        <video class="mascot-v" id="mascot-v" muted playsinline preload="none" poster="assets/mascot/images/d-mascot-entrance.webp" width="1280" height="720" aria-hidden="true"></video>
+        <button class="mascot-3d" type="button" id="mascot-open" aria-haspopup="dialog">View in 3D</button>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="panel reveal">
-      <div class="kicker">// contact</div>
-      <h2 class="section-title">Let's build better batteries</h2>
-      <p class="section-sub" style="margin:0 auto">I'm open to battery materials, cell R&amp;D and solid-state battery roles in industry and academia, and to research collaborations.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:diwakarkaruppiah92@gmail.com">diwakarkaruppiah92@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/diwakar-karuppiah" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="assets/Diwakar_Karuppiah_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-      </div>
-      <div class="ids">ORCID 0000-0001-8586-2619 · ResearcherID HGC-4894-2022 · Scopus 57205097093</div>
+    <div class="request" id="request">
+      <!-- The form posts to a form service (Formspree by default), which forwards each request to your inbox.
+           Your address never appears on the page. To activate it, put your form ID in action="…" (see README › Request form). -->
+      <form class="req-form" id="req-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <h3 class="h3">Request a free consultation</h3>
+        <div class="field"><label for="rq-name">Name</label><input id="rq-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="rq-mail">Your email <span class="small">(so I can reply)</span></label><input id="rq-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="rq-org">Company or lab <span class="small">(optional)</span></label><input id="rq-org" name="organisation" type="text" autocomplete="organization"></div>
+        <div class="field-row">
+          <div class="field"><label for="rq-type">What do you need?</label>
+            <select id="rq-type" name="service" required>
+              <option value="">Choose one…</option>
+              <option>Failure &amp; degradation analysis</option>
+              <option>Electrochemical data analysis (EIS, cycling)</option>
+              <option>Materials &amp; characterisation</option>
+              <option>Process &amp; cell-building advice</option>
+              <option>Research collaboration</option>
+              <option>Job or speaking opportunity</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="rq-chem">Chemistry</label>
+            <select id="rq-chem" name="chemistry">
+              <option value="">Choose one…</option>
+              <option>Lithium-ion</option>
+              <option>Sodium-ion</option>
+              <option>Lithium–sulfur</option>
+              <option>Solid-state</option>
+              <option>Magnesium</option>
+              <option>Supercapacitor / redox-flow</option>
+              <option>Other / not sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="rq-msg">Describe the problem</label><textarea id="rq-msg" name="message" rows="5" required placeholder="Cell format, what you observe (e.g. fast capacity fade after 50 cycles), and what data you already have."></textarea></div>
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that my details are used only to reply to this request.</label>
+        <input type="hidden" name="_subject" value="Website consulting request">
+        <button class="btn btn-solid btn-lg" type="submit" id="rq-send">Send request</button>
+        <p class="mono small rq-status" id="rq-status" role="status" aria-live="polite"></p>
+        <p class="small rq-note">Please don't send confidential data in this first message. If needed, we can agree an NDA before sharing details.</p>
+      </form>
+      <p class="contact-links">
+        <a href="https://www.linkedin.com/in/diwakar-karuppiah" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="assets/Diwakar_Karuppiah_CV.pdf" download>Download CV (PDF)</a>
+        <button class="linklike" type="button" id="howto-open" aria-haspopup="dialog">How a consultation works</button>
+      </p>
     </div>
   </div>
 </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Diwakar Karuppiah · Bernal Institute, University of Limerick</span>
-    <span class="mono">Metrics: Google Scholar &amp; Web of Science, Dec 2026</span>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="stage foot-stage" id="stage-logo" data-stage="logo">
+      <div class="stage-fallback">
+        <video class="fb-video" muted playsinline loop preload="none" poster="assets/blender-assets/images/logo-3d-still.png" data-mp4="assets/blender-assets/videos/logo-3d.mp4" aria-hidden="true"></video>
+      </div>
+    </div>
+    <p class="foot-line">Diwakar Karuppiah, PhD · Battery Materials Scientist · Limerick, Ireland</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#failure">Science</a><a href="#work">Work</a><a href="#bench">Bench</a><a href="#cell">Cell</a><a href="#journey">Journey</a><a href="#talks">Talks</a><a href="#toolkit">Toolkit</a><a href="#publications">Publications</a><a href="#contact">Consulting</a>
+    </nav>
+    <p class="mono small">© 2026 Diwakar Karuppiah</p>
   </div>
 </footer>
 
-<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="lb-close" aria-label="Close">&times;</button>
-  <button class="lb-prev" aria-label="Previous image">&#8592;</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button class="lb-next" aria-label="Next image">&#8594;</button>
-</div>
+<!-- Dialogs -->
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="icon-btn lb-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="icon-btn lb-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="icon-btn lb-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <p class="mono small lb-count" id="lb-count"></p>
+</dialog>
 
-<script>window.PUBS = [{"authors": "<b>K. Diwakar</b>, D. Komissarenko, T. Thakur, N.S. Yüzbasi, F. Clemens, E. Reisacher, P. Kaya, J. Pikul, G. Blugan", "title": "Vat photopolymerization of tantalum-doped Li₇La₃Zr₂O₁₂ electrolytes: a new frontier in solid-state battery design", "journal": "Journal of Materials Chemistry A", "details": "13 (2025) 387–398", "year": 2025, "first": true, "doi": "10.1039/D4TA06160H"}, {"authors": "<b>K. Diwakar</b>, D. Komissarenko, N.S. Yüzbasi, Y. Liu, P.V. Warriam Sasikumar, A. Hadian, T. Graule, F. Clemens, G. Blugan", "title": "A facile two-step thermal process for producing a dense, phase-pure, cubic Ta-doped lithium lanthanum zirconium oxide electrolyte for upscaling", "journal": "Batteries", "details": "9(11) (2023) 554", "year": 2023, "first": true, "doi": "10.3390/batteries9110554"}, {"authors": "M. Saravanan, R. Palanisamy, V. Sethuraman, <b>K. Diwakar</b>, P. Senthil Kumar, P. Sundara Venkatesh, N. Kannan, R. Joel Kingston, K. Aravinth, J. Kim", "title": "Synergistic germanium-decorated h-BN/MoS₂ heterostructure nanosheets: an advanced electrocatalyst for energy storage applications", "journal": "Energies", "details": "16(7) (2023) 3286", "year": 2023, "first": false, "doi": "10.3390/en16073286"}, {"authors": "P. Molaiyan, G.S. Dos Reis, <b>K. Diwakar</b>, C.M. Subramaniyam, F. Garcia-Alvarado, U. Lassi", "title": "Recent progress in biomass-derived carbon materials for Li-ion and Na-ion batteries – a review", "journal": "Batteries", "details": "9(2) (2023) 116", "year": 2023, "first": false, "doi": "10.3390/batteries9020116"}, {"authors": "V. Sethuraman, R.D. Kumar, A. Prabhakaran, P. Rajkumar, <b>K. Diwakar</b>, et al", "title": "Synthesis of Mn₂V₂O₇ nanopebbles via hydrothermal method and its high-efficiency energy storage for supercapacitors", "journal": "Journal of Energy Storage", "details": "55 (2022) 105553", "year": 2022, "first": false, "doi": null}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi, A. Mozaffar, R.M. Gnanamuthu, F.-M. Wang, W.-R. Liu, P. Kumar, S. Joongpyo, M. Sivakumar", "title": "A reign of biomass-derived carbon with the synergy of energy storage and biomedical applications", "journal": "Journal of Energy Storage", "details": "51 (2022) 104422", "year": 2022, "first": false, "doi": "10.1016/j.est.2022.104422"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, V. Sethuraman, M. Saravanan, K. Madhan, M. Senthilkumaran, K. Aravinth, G. Radhika, M. Sivakumar, R. Subadevi, A. Mozaffar, A. Aswin Kumar, P. Ramasamy", "title": "High-performance asymmetric supercapacitor fabricated with a novel MoS₂/Fe₂O₃/graphene composite electrode", "journal": "Colloid and Interface Science Communications", "details": "46 (2022) 100573", "year": 2022, "first": false, "doi": "10.1016/j.colcom.2021.100573"}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, R. Subadevi*, P. Arjunan, M. Sivakumar", "title": "Effect of tungsten and carbon in germanium oxide as a high-performance electrode for energy storage applications", "journal": "ACS Applied Energy Materials", "details": "4(9) (2021) 9692–9700", "year": 2021, "first": true, "doi": null}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, M. Ramachandran, A. Mozaffar, R.M. Gnanamuthu, R. Subadevi, M. Sivakumar", "title": "Enriched energy storage capability and bi-functional ability of boron-doped graphene as efficient electrode for supercapacitors and lithium–sulfur batteries", "journal": "Journal of Materials Science: Materials in Electronics", "details": "32(18) (2021) 22760–22770", "year": 2021, "first": false, "doi": null}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, P. Arjunan, R. Subadevi*, M. Sivakumar*", "title": "Electrospun assisted antimony phosphate (SbPO₄) anode for elevated performance in sodium and lithium ion charge storage application", "journal": "Journal of Alloys and Compounds", "details": "870 (2021) 159317", "year": 2021, "first": true, "doi": null}, {"authors": "S.S. Pradeepa, P. Rajkumar, <b>K. Diwakar</b>, K. Sutharthani, R. Subadevi, M. Sivakumar", "title": "A facile one-pot hydrothermal synthesis of Zn, Mn co-doped NiCo₂O₄ as an efficient electrode for supercapacitor applications", "journal": "ChemistrySelect", "details": "6(27) (2021) 6851–6862", "year": 2021, "first": false, "doi": null}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, P. Arjunan, R. Subadevi*, M. Sivakumar*", "title": "A study on high rate and high stable sodium vanadium phosphate electrode for sodium battery alongside air exposure treatment", "journal": "Journal of Materials Science: Materials in Electronics", "details": "32(11) (2021) 14186–14193", "year": 2021, "first": true, "doi": null}, {"authors": "P. Arjunan, M. Kouthaman, K. Kannan, <b>K. Diwakar</b>, R. Subadevi, M. Sivakumar", "title": "Improved electrochemical properties of P2-type layer electrode through extended diffusion path by using post-transition metal doping", "journal": "Materials Characterization", "details": "175 (2021) 111078", "year": 2021, "first": false, "doi": null}, {"authors": "P. Arjunan, J. Prashanth, <b>K. Diwakar</b>, M. Kouthaman, R. Subadevi, M. Sivakumar", "title": "Optimization of prismatic type layered electrode materials for high performance sodium battery", "journal": "International Journal of Energy Research", "details": "45(6) (2021) 8497–8507", "year": 2021, "first": false, "doi": null}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, P. Arjunan, R. Subadevi*, M. Sivakumar*", "title": "Carbon scaffold VPO₄ as an anode for lithium- and sodium-ion batteries", "journal": "Journal of Solid State Electrochemistry", "details": "25(4) (2021) 1231–1236", "year": 2021, "first": true, "doi": null}, {"authors": "P. Arjunan, M. Kouthaman, K. Kannan, <b>K. Diwakar</b>, V. Priyanka, R. Subadevi, M. Sivakumar", "title": "Study on efficient electrode from electronic waste renewed carbon material for sodium battery applications", "journal": "Journal of Environmental Chemical Engineering", "details": "9(2) (2021) 105024", "year": 2021, "first": false, "doi": null}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi*, R.M. Gnanamuthu, F.-M. Wang, W.-R. Liu, M. Sivakumar*", "title": "Graphene sheet-encased silica/sulfur composite cathode for improved cyclability of lithium–sulfur batteries", "journal": "Journal of Solid State Electrochemistry", "details": "25(3) (2021) 939–948", "year": 2021, "first": false, "doi": null}, {"authors": "P. Arjunan, M. Kouthaman, K. Kannan, <b>K. Diwakar</b>, R. Subadevi*, S. Raghu, M. Sivakumar*", "title": "Stable prismatic layer structured cathode material via cation mixing for sodium ion battery", "journal": "Ionics", "details": "26(9) (2020) 4543–4551", "year": 2020, "first": false, "doi": "10.1007/s11581-020-03592-8"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, K. Krishnaveni, G. Radhika, R. Subadevi*, R.M. Gnanamuthu, F.-M. Wang, M. Sivakumar*", "title": "An imprint of sulfur/SiO₂ in N-doped graphene as positive electrode for lithium–sulfur rechargeable batteries", "journal": "Applied Physics A", "details": "126(7) (2020)", "year": 2020, "first": false, "doi": "10.1007/s00339-020-03617-z"}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, P. Arjunan, R. Subadevi*, M. Sivakumar*", "title": "Cobalt-doped layered lithium nickel oxide as a 3-in-1 electrode for lithium-ion, sodium-ion and supercapacitor applications", "journal": "International Journal of Energy Research", "details": "44(9) (2020) 7591–7602", "year": 2020, "first": true, "doi": "10.1002/er.5492"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi*, R.M. Gnanamuthu, M. Abdollahifar, F.-M. Wang, M. Sivakumar*", "title": "Enhanced electrochemical performance of MWCNT-intercalated silica/sulfur composite cathode for rechargeable lithium–sulfur batteries", "journal": "JOM", "details": "72(6) (2020) 2260–2268", "year": 2020, "first": false, "doi": "10.1007/s11837-020-04165-w"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, K. Krishnaveni, G. Radhika, R. Subadevi*, R.M. Gnanamuthu, F.-M. Wang, M. Sivakumar*", "title": "N-doped graphene sheets encapsulated sulfur binary composite as cathode for lithium–sulfur battery applications", "journal": "Journal of Materials Engineering and Performance", "details": "29(5) (2020) 2865–2870", "year": 2020, "first": false, "doi": "10.1007/s11665-020-04825-7"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi*, R.M. Gnanamuthu, F.-M. Wang, M. Sivakumar*", "title": "Micro-/mesoporous nature of carbon nanofiber/silica matrix as an effective sulfur host for rechargeable lithium–sulfur batteries", "journal": "Journal of Physics D: Applied Physics", "details": "53(26) (2020) 265501", "year": 2020, "first": false, "doi": "10.1088/1361-6463/ab8137"}, {"authors": "P. Arjunan, R. Subadevi*, <b>K. Diwakar</b>, M. Sivakumar*, W.-R. Liu, C.-H. Huang", "title": "High-capacity prismatic type layered electrode with anionic redox activity as an efficient cathode material and PVdF/SiO₂ composite membrane for a sodium ion battery", "journal": "Polymers", "details": "12(3) (2020) 662", "year": 2020, "first": false, "doi": "10.3390/polym12030662"}, {"authors": "P. Arjunan, M. Kouthaman, R. Subadevi*, <b>K. Diwakar</b>, W.-R. Liu, C.-H. Huang, M. Sivakumar*", "title": "Superior ionic transferring polymer with silicon dioxide composite membrane via phase inversion method designed for high performance sodium-ion battery", "journal": "Polymers", "details": "12(2) (2020) 405", "year": 2020, "first": false, "doi": "10.3390/polym12020405"}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, P. Arjunan, W.-R. Liu, C.-H. Huang, R. Subadevi*, M. Sivakumar*", "title": "Eggshell-membrane-derived carbon coated on Li₂FeSiO₄ cathode material for Li-ion batteries", "journal": "Energies", "details": "13(4) (2020) 786", "year": 2020, "first": true, "doi": "10.3390/en13040786"}, {"authors": "<b>K. Diwakar</b>, P. Rajkumar, R. Subadevi*, W.-R. Liu, C.-H. Huang, M. Sivakumar*", "title": "Carbon loaded nano-designed spherically high symmetric lithium iron orthosilicate cathode materials for lithium secondary batteries", "journal": "Polymers", "details": "11(10) (2019) 1703", "year": 2019, "first": true, "doi": "10.3390/polym11101703"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi*, R.M. Gnanamuthu, M. Sivakumar*", "title": "Sulfur cloaked with different carbonaceous materials for high performance lithium–sulfur batteries", "journal": "Current Applied Physics", "details": "19(8) (2019) 902–909", "year": 2019, "first": false, "doi": "10.1016/j.cap.2019.05.001"}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, R. Subadevi*, R.M. Gnanamuthu, M. Sivakumar*", "title": "Investigations on partially reduced graphene oxide capped sulfur/polyaniline composite as positive electrode material for lithium–sulfur battery", "journal": "Materials Research Express", "details": "6(9) (2019) 094005", "year": 2019, "first": false, "doi": null}, {"authors": "P. Rajkumar, <b>K. Diwakar</b>, G. Radhika, K. Krishnaveni, R. Subadevi, M. Sivakumar*", "title": "Effect of silicon dioxide in sulfur/carbon black composite as a cathode material for lithium–sulfur batteries", "journal": "Vacuum", "details": "161 (2019) 37–48", "year": 2019, "first": false, "doi": "10.1016/j.vacuum.2018.12.016"}, {"authors": "R. Dhanalakshmi, <b>K. Diwakar</b>, P. Rajkumar, R. Subadevi, W.-R. Liu, M. Sivakumar", "title": "Structural and morphological studies on Li₂Fe₀.₅Mn₀.₅SiO₄/C composite synthesized using PVA for energy storage devices", "journal": "Journal of Nanoscience and Nanotechnology", "details": "18(1) (2018) 296–300", "year": 2018, "first": false, "doi": "10.1166/jnn.2018.14573"}];</script>
-<script src="assets/world.js"></script>
-<script src="main.js"></script>
+<dialog class="mascot-dialog" id="mascot-dialog" aria-labelledby="md-title">
+  <header><h2 id="md-title" class="h3">The D, in 3D</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="md-stage" id="md-stage">
+    <canvas id="md-canvas" aria-label="Interactive 3D mascot. Drag to rotate."></canvas>
+    <video class="md-fallback" id="md-fallback" muted playsinline loop preload="none" poster="assets/mascot/images/d-mascot-walk.webp" data-webm="assets/mascot/video/walk.webm" data-mp4="assets/mascot/video/walk.mp4" aria-hidden="true"></video>
+  </div>
+  <p class="mono small">Drag to turn · Esc to close</p>
+</dialog>
+
+<dialog class="howto" id="howto" aria-labelledby="howto-title">
+  <header><h2 id="howto-title" class="h3">How a consultation works</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="howto-body">
+    <ol class="howto-steps">
+      <li><span class="mono">01</span><div><h3>Send a request</h3><p>Use the form to describe the problem: the chemistry, the cell format and what you observe. No confidential data yet.</p></div></li>
+      <li><span class="mono">02</span><div><h3>Free first consultation</h3><p>A short video call to understand the problem. I will tell you honestly whether it fits my expertise, and if it doesn't, what kind of help you need.</p></div></li>
+      <li><span class="mono">03</span><div><h3>A clear proposal</h3><p>If it is a fit, you get a written scope: the questions to answer, the deliverables, a timeline and a fixed quote. An NDA can be signed before any data is shared.</p></div></li>
+      <li><span class="mono">04</span><div><h3>Analysis and report</h3><p>A report with the most likely root cause, the evidence behind it and recommended next steps. Where useful, it includes the fitted models or Python scripts, so your team can repeat the analysis.</p></div></li>
+    </ol>
+    <div class="howto-side">
+      <h3>Useful to have ready</h3>
+      <ul>
+        <li>Cell chemistry, format and test conditions (C-rate, voltage window, temperature)</li>
+        <li>Raw cycling or EIS data in the format your tester exports</li>
+        <li>Characterisation results you already have: XRD, SEM, XPS and so on</li>
+        <li>What has already been tried, and what "fixed" would look like for you</li>
+      </ul>
+    </div>
+  </div>
+  <p class="howto-cta"><a class="btn btn-solid" href="#contact" data-close-go>Request a free consultation</a></p>
+</dialog>
+
+<dialog class="palette" id="palette" aria-label="Command palette">
+  <div class="pal-box">
+    <input id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" placeholder="Jump to a section, paper or action…" autocomplete="off">
+    <ul id="pal-list" role="listbox" aria-label="Results"></ul>
+    <p class="mono small pal-hint">↑ ↓ to move · Enter to open · Esc to close</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- three.js (r147 classic build + examples/js loaders) is loaded on demand by cinema3d.js, only on 3D-capable devices. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="data/publications.js" defer></script>
+ <script src="main.js" defer></script>
+<script src="cinema3d.js" defer></script>
 </body>
 </html>

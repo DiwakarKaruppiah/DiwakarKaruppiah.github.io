@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo kit · Diwakar Karuppiah</title>
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f6f5f1; --ink:#15201b; --muted:#5a6660; --line:rgba(21,32,27,.12); --accent:#096b4b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+  main { width:min(1100px,calc(100% - 40px)); margin:0 auto; padding:48px 0 80px; }
+  .eyebrow { font:500 12px/1 "JetBrains Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:clamp(28px,4vw,42px); margin:10px 0 6px; letter-spacing:-.02em; }
+  h2 { font-size:20px; margin:48px 0 16px; }
+  p.lede { color:var(--muted); margin:0 0 8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
+  .tile { border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#fff; }
+  .swatch { height:220px; display:grid; place-items:center; }
+  .swatch img { max-height:150px; max-width:70%; }
+  .meta { padding:12px 14px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+  .meta b { color:var(--ink); display:block; font-size:14px; margin-bottom:2px; }
+  code { font:12px "JetBrains Mono",monospace; }
+  .dark { background:#0f1714; }
+  .anim .swatch { height:280px; }
+  .anim .swatch img { max-height:200px; }
+  button { font:600 13px "Plus Jakarta Sans"; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  .icons { display:flex; gap:24px; align-items:end; flex-wrap:wrap; }
+  .icons figure { margin:0; text-align:center; font-size:12px; color:var(--muted); }
+  .icons img { display:block; margin:0 auto 6px; border-radius:12px; box-shadow:0 1px 0 var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Brand · logo kit</div>
+  <h1>DK logo</h1>
+  <p class="lede">The D and check-mark logo in 6 colour versions, with animations, favicons and HD PNGs. Built from <code>logo files/DP_Logo_SVG.svg</code>.</p>
+
+  <h2>Animation</h2>
+  <div class="grid">
+    <div class="tile anim"><div class="swatch"><img id="intro" src="animated/logo-intro.svg" alt=""></div>
+      <div class="meta"><b>Intro (plays once)</b><code>animated/logo-intro.svg</code><br><button onclick="replay('intro')">Replay</button></div></div>
+    <div class="tile anim"><div class="swatch dark"><img id="introdark" src="animated/logo-intro-dark.svg" alt=""></div>
+      <div class="meta"><b>Intro on dark</b><code>animated/logo-intro-dark.svg</code><br><button onclick="replay('introdark')">Replay</button></div></div>
+    <div class="tile anim"><div class="swatch"><img src="animated/logo-loader.svg" alt=""></div>
+      <div class="meta"><b>Loader (loops)</b><code>animated/logo-loader.svg</code></div></div>
+    <div class="tile anim"><div class="swatch"><img src="animated/logo-intro-1024.webp" alt=""></div>
+      <div class="meta"><b>Animated WebP (HD)</b><code>animated/logo-intro-1024.webp</code><br>For places without SVG animation</div></div>
+  </div>
+
+  <h2>Colour versions</h2>
+  <div class="grid" id="variants"></div>
+
+  <h2>Favicons &amp; social</h2>
+  <div class="icons">
+    <figure><img src="favicon/favicon-32.png" width="32" height="32" alt="">32 px</figure>
+    <figure><img src="favicon/apple-touch-icon.png" width="90" height="90" alt="">Apple touch 180</figure>
+    <figure><img src="favicon/icon-192.png" width="96" height="96" alt="">Android 192</figure>
+    <figure><img src="favicon/icon-512-maskable.png" width="128" height="128" alt="">Maskable 512</figure>
+    <figure><img src="social/avatar-light-1080.png" width="140" height="140" alt="">Avatar light</figure>
+    <figure><img src="social/avatar-dark-1080.png" width="140" height="140" alt="">Avatar dark</figure>
+  </div>
+</main>
+<script>
+  const V = [
+    ['brand', 'Primary: orange + green', '#f6f5f1'],
+    ['brand-dark', 'Brand for dark backgrounds', '#0f1714'],
+    ['site', 'Website palette: teal + forest', '#f6f5f1'],
+    ['navy', 'Navy, single colour', '#f6f5f1'],
+    ['ink', 'Ink, single colour', '#ffffff'],
+    ['white', 'White, reversed', '#0f1714'],
+  ];
+  document.getElementById('variants').innerHTML = V.map(([n, d, bg]) => `
+    <div class="tile"><div class="swatch" style="background:${bg}"><img src="svg/logo-${n}.svg" alt=""></div>
+    <div class="meta"><b>${d}</b><code>svg/logo-${n}.svg</code><br><code>png/logo-${n}-{512,1024,2048}.png</code></div></div>`).join('');
+  function replay(id) { const i = document.getElementById(id); const s = i.src; i.src = ''; i.src = s; }
+</script>
+</body>
+</html>
