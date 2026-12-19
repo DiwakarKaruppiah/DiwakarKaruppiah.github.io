@@ -327,7 +327,7 @@
     img.addEventListener('click', function () {
       var g = img.getAttribute('data-lb-group');
       var set = g ? $$('img[data-lb-group="' + g + '"]') : [img];
-      openLightbox(set.map(function (m) { return { src: m.currentSrc || m.src, alt: m.alt, cap: m.getAttribute('data-cap') || m.alt }; }), set.indexOf(img));
+      openLightbox(set.map(function (m) { return { src: m.getAttribute('data-lb-src') || m.currentSrc || m.src, alt: m.alt, cap: m.getAttribute('data-cap') || m.alt }; }), set.indexOf(img));
     });
   });
 
@@ -357,6 +357,7 @@
       ['coin-cell', 'Into a coin cell', 'The electrode is sealed into a CR2032 coin cell for testing.', 1200, 901, 'coin']
     ] }
   ];
+  var TFIG = { 'geo2-ballmill': 1 }; /* figures with transparent -t / -t-dark versions (tools/transparent_figs.py) */
   var bench = $('#bench'), track = $('#bench-track'), vp = $('#bench-viewport'), tabsEl = $('#bench-tabs');
   var playBtn = $('#bench-play'), countEl = $('#bench-count');
   var benchSwipe = DK.reduced || (!DK.fine && DK.vw < 760);
@@ -377,8 +378,15 @@
         } else {
           title = st[1]; text = st[2]; skills = st[5];
           var alt = title + ' — ' + s.tab + ', step ' + (k + 1) + ' of ' + s.steps.length;
-          media = '<img src="' + R + st[0] + '.jpg" alt="' + escapeHtml(alt) + '" width="' + st[3] + '" height="' + st[4] + '" loading="lazy" decoding="async" data-i="' + benchItems.length + '">';
-          benchItems.push({ src: R + st[0] + '.jpg', alt: alt, cap: title + ' — ' + text });
+          var im = ' alt="' + escapeHtml(alt) + '" width="' + st[3] + '" height="' + st[4] + '" loading="lazy" decoding="async" data-i="' + benchItems.length + '">';
+          if (TFIG[st[0]]) {
+            /* transparent figure: a light-theme and a dark-theme version, CSS shows one */
+            media = '<img class="fig-l is-fig" src="' + R + st[0] + '-t.webp"' + im + '<img class="fig-d is-fig" src="' + R + st[0] + '-t-dark.webp"' + im.replace(' alt="' + escapeHtml(alt) + '"', ' alt=""');
+            benchItems.push({ src: R + st[0] + '-t-dark.webp', alt: alt, cap: title + ' — ' + text });
+          } else {
+            media = '<img src="' + R + st[0] + '.jpg"' + im;
+            benchItems.push({ src: R + st[0] + '.jpg', alt: alt, cap: title + ' — ' + text });
+          }
         }
         html += '<li class="bstep' + (first ? ' is-story-start' : '') + '" data-story="' + si + '" data-step="' + n + '"' + (skills ? ' data-skills="' + skills + '"' : '') + '>' + label +
           '<div class="bstep-media">' + media + '</div>' +

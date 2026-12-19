@@ -288,6 +288,13 @@ section.wrap { padding-block: clamp(5rem, 12vw, 9rem); }
 .wb-text b { color: var(--ink); font-weight: 600; }
 .wb-media img, .wb-media video { width: 100%; border-radius: 10px; background: #fff; cursor: zoom-in; }
 .wb-media video { cursor: auto; background: #000; }
+/* transparent figures: one version per theme (tools/transparent_figs.py) */
+.wb-media img.fig-l, .wb-media img.fig-d { background: none; border-radius: 0; }
+.fig-d { display: none !important; }
+[data-theme="dark"] .fig-d { display: block !important; }
+[data-theme="dark"] .fig-l { display: none !important; }
+.bstep-media img.is-fig { object-fit: contain; padding: 6%; }
+.bstep-media:has(.is-fig) { background: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 /* ---------- 05 bench (horizontal pinned scrub) ---------- */
@@ -690,6 +697,28 @@ dialog[open] { animation: rise .5s var(--ease); }
   .lec figcaption { font-size: .58rem; left: 9px; right: 9px; bottom: 8px; }
 }
 @media (hover: none) { .cursor { display: none; } }
+
+/* phone fixes: same content as on laptops */
+@media (max-width: 1100px) { .hero-caption { display: block; } }
+.no-3d .gl { display: none; }
+.ring-scene.ring-flat { height: auto; }
+/* phones: each TEM picture sits next to its caption, so no caption is lost */
+@media (max-width: 600px) {
+  .reduced .tem-pin { display: grid; grid-template-columns: 34% 1fr; gap: .9rem 1rem; align-items: center; width: var(--wrap); margin-inline: auto; }
+  .reduced .tem-head { grid-column: 1 / -1; width: auto; margin-bottom: .6rem; }
+  .reduced .tem-zoom, .reduced .tem-steps { display: contents !important; }
+  .reduced .tem-zoom img { width: 100%; height: auto; }
+  .tem-zoom img:nth-of-type(1) { order: 1; } .tem-steps li:nth-child(1) { order: 2; }
+  .tem-zoom img:nth-of-type(2) { order: 3; } .tem-steps li:nth-child(2) { order: 4; }
+  .tem-zoom img:nth-of-type(3) { order: 5; } .tem-steps li:nth-child(3) { order: 6; }
+  .tem-zoom img:nth-of-type(4) { order: 7; } .tem-steps li:nth-child(4) { order: 8; }
+  .tem-zoom img:nth-of-type(5) { order: 9; } .tem-steps li:nth-child(5) { order: 10; }
+  .reduced .tem-steps li { font-size: .8rem; }
+}
+@media (max-width: 1100px) {
+  .wr-sub { display: block; grid-column: 2; grid-row: 2; margin-top: -.4rem; }
+  .wr-plus { grid-column: 3; grid-row: 1; }
+}
 
 /* ---------- print: a one-column CV ---------- */
 @media print {

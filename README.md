@@ -83,6 +83,7 @@ Other fallback behaviour:
 
 - **Failures:** if three.js, WebGL or a single model fails, only that slot switches to its video.
 - **Reduced motion:** no smooth scroll, no pinning (the TEM steps become a grid, the bench a swipe row) and no autoplay.
+- **Transparent figures:** white-background figures use versions made by `tools/transparent_figs.py`: `<name>-t.webp` (light theme) and `<name>-t-dark.webp` (black text and lines turned light, dark theme). CSS shows one per theme; the lightbox always uses the dark version.
 - **Video format:** WebM, with MP4 for Safari, chosen in JS. On Safari the transparent mascot clips get a light backdrop, because those MP4s were rendered on `#f6f5f1`.
 
 ### Libraries and versions (all from jsDelivr)
