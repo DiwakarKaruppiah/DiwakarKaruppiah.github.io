@@ -20,7 +20,11 @@
   if (DK.reduced) root.classList.add('no-pin');
   if (!DK.fine) root.classList.add('no-hover');
   var isSafari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-  if (isSafari) root.classList.add('is-safari');
+  /* Every iPhone/iPad browser (Chrome, Edge, Firefox too) runs on WebKit, which cannot show
+     transparent WebM video. Those browsers get the transparent still/animated images instead. */
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var noAlphaVideo = isSafari || isIOS;
+  if (noAlphaVideo) root.classList.add('is-safari');
 
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -184,11 +188,12 @@
   var webmOK = (function () { var v = document.createElement('video'); return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')); })();
   function pickSrc(v) {
     var webm = v.getAttribute('data-webm'), mp4 = v.getAttribute('data-mp4');
-    return (webm && webmOK && !isSafari) ? webm : (mp4 || webm);
+    if (webm && noAlphaVideo) return null; /* keep the transparent poster; the MP4 has a light backdrop */
+    return (webm && webmOK) ? webm : (mp4 || webm);
   }
   function ensureSrc(v) { if (!v.getAttribute('src')) { var s = pickSrc(v); if (s) v.src = s; } }
   DK.ensureSrc = ensureSrc;
-  function tryPlay(v) { ensureSrc(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function tryPlay(v) { ensureSrc(v); if (!v.getAttribute('src')) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   DK.tryPlay = tryPlay;
   /* fallback + inline videos autoplay when visible (never with reduced motion) */
   var vidIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -217,6 +222,20 @@
   DK.pinProgress = pinProgress;
   DK.progress = {};
   var heroEl = $('#hero'), failEl = $('#failure'), cellEl = $('#cell');
+  /* phones without 3D: the hero picture fills exactly the space between the header and the text,
+     so it never sits on the text, whatever the screen height */
+  function fitHeroStage() {
+    var fb = $('.hero-stage .stage-fallback'), pin = $('.hero-pin'), copy = $('.hero-copy'), hdr = $('.site-header');
+    if (!fb || !pin || !copy) return;
+    if (!root.classList.contains('no-3d') || window.innerWidth > 600) { fb.style.top = fb.style.bottom = fb.style.height = ''; return; }
+    fb.style.top = ((hdr ? hdr.offsetHeight : 56) + 4) + 'px';
+    fb.style.bottom = Math.max(0, pin.clientHeight - copy.offsetTop + 6) + 'px';
+    fb.style.height = 'auto';
+  }
+  fitHeroStage();
+  window.addEventListener('resize', fitHeroStage);
+  window.addEventListener('load', fitHeroStage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroStage);
   DK.onFrame(function () {
     [heroEl, failEl, cellEl].forEach(function (el) {
       var p = pinProgress(el);
@@ -487,9 +506,9 @@
     $$('#cell-labels li').forEach(function (li) {
       var t = li.getAttribute('data-' + cellState.mode); if (t) li.textContent = t;
     });
-    cellLede.textContent = cellState.mode === 'solid'
-      ? 'A solid-state lithium-metal cell. Scroll to pull the layers apart; drag to turn it.'
-      : 'A lithium–sulfur cell. Scroll to pull the layers apart; drag to turn it.';
+    /* the flat (no-3D) cell can't be turned, so only the 3D version mentions dragging */
+    var how = root.classList.contains('no-3d') ? ' Scroll to pull the layers apart.' : ' Scroll to pull the layers apart; drag to turn it.';
+    cellLede.textContent = (cellState.mode === 'solid' ? 'A solid-state lithium-metal cell.' : 'A lithium–sulfur cell.') + how;
     flowNote.textContent = cellState.charge ? 'Charging: Li⁺ moves from the cathode back to the anode.' : 'Discharging: Li⁺ moves from the anode to the cathode.';
     flowBtn.textContent = cellState.charge ? 'Discharge' : 'Charge';
     explodeBtn.textContent = cellState.explode ? 'Collapse' : 'Explode';
@@ -511,9 +530,16 @@
   flowBtn.addEventListener('click', function () { cellState.charge = !cellState.charge; syncCell(); });
   $('#cell-reset').addEventListener('click', function () { if (DK.cell) DK.cell.reset(); });
   /* CSS fallback stack follows scroll / explode */
+  var cellNarrow = window.matchMedia('(max-width: 900px)'), cellStage = $('.cell-stage', cellEl);
   DK.onFrame(function () {
     if (!root.classList.contains('no-3d')) return;
-    var ex = cellState.explode ? 1 : clamp((DK.progress.cell || 0) * 1.6, 0, 1);
+    var ex;
+    if (cellNarrow.matches) {
+      /* phones: the section is not pinned, so the layers spread as the cell passes through the screen */
+      var r = cellStage.getBoundingClientRect();
+      ex = clamp((DK.vh * 0.9 - r.top) / (DK.vh * 0.7), 0, 1);
+    } else ex = clamp((DK.progress.cell || 0) * 1.6, 0, 1);
+    if (cellState.explode) ex = 1;
     if (DK.reduced && !cellState.explode) ex = 0.6;
     cellEl.style.setProperty('--ex', ex.toFixed(3));
   });
@@ -770,7 +796,7 @@
     var show = (pubAll || toks.length || pubFilter !== 'all') ? res : res.slice(0, PUB_PAGE);
     pubList.innerHTML = show.map(function (p) {
       var doi = p.doi ? '<a class="pub-doi" href="https://doi.org/' + escapeHtml(p.doi) + '" target="_blank" rel="noopener" aria-label="DOI for ' + escapeHtml(p.title) + ' (opens in a new tab)">DOI ↗</a>' : '<span class="pub-doi small" aria-hidden="true"></span>';
-      return '<li class="pub"><span class="pub-year">' + p.year + '</span><div><p class="pub-title">' + hiTitle(p.title, hiToks) + (p.first ? '<span class="pub-first">First author</span>' : '') + '</p>' +
+      return '<li class="pub"><span class="pub-year">' + p.year + '</span><div><p class="pub-title">' + (p.doi ? '<a class="pub-link" href="https://doi.org/' + escapeHtml(p.doi) + '" target="_blank" rel="noopener">' + hiTitle(p.title, hiToks) + '<span class="pub-arrow" aria-hidden="true"> ↗</span><span class="sr-only"> (opens the paper in a new tab)</span></a>' : hiTitle(p.title, hiToks)) + (p.first ? '<span class="pub-first">First author</span>' : '') + '</p>' +
         '<p class="pub-auth">' + p.authors + '</p><p class="pub-src"><i>' + escapeHtml(p.journal) + '</i> ' + escapeHtml(p.details) + '</p></div>' + doi + '</li>';
     }).join('') || '<li class="pub"><span></span><p>No papers match. Try another word, or clear the filter.</p></li>';
     pubCount.textContent = res.length === PUBS.length ? 'Showing ' + show.length + ' of ' + PUBS.length + ' articles' : res.length + ' of ' + PUBS.length + ' articles match';
@@ -855,7 +881,7 @@
   var mascotState = 'none', mascotSeen = false;
   /* Transparent WebM (VP9 alpha) works in Chrome, Edge and Firefox. Anywhere else the MP4
      would show a light box, so those browsers get transparent animated WebP instead. */
-  var mAnim = !(webmOK && !isSafari);
+  var mAnim = !(webmOK && !noAlphaVideo);
   var mImg = null, mBlobs = {}, mEndT = 0;
   var CLIP_MS = { entrance: 6960, 'walk-laugh': 3000, 'happy-jump': 3000 };
   if (mAnim) {

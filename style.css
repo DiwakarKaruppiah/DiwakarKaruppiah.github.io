@@ -439,6 +439,9 @@ section.wrap { padding-block: clamp(5rem, 12vw, 9rem); }
 .pub { display: grid; grid-template-columns: 4rem 1fr auto; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
 .pub-year { font: 500 .8rem/1.6 var(--font-mono); color: var(--muted); }
 .pub-title { font-weight: 600; margin: 0 0 .3rem; line-height: 1.4; }
+.pub-link { color: inherit; text-decoration: none; }
+.pub-link:hover, .pub-link:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pub-arrow { font-weight: 400; color: var(--muted); }
 .pub-auth { margin: 0; font-size: .88rem; color: var(--muted); }
 .pub-auth b { color: var(--ink); font-weight: 600; }
 .pub-src { margin: .25rem 0 0; font-size: .88rem; color: var(--ink-2); }
@@ -577,8 +580,19 @@ dialog[open] { animation: rise .5s var(--ease); }
 /* 1. No WebGL / static tier: show posters + videos in the same slots. */
 .no-3d .stage-fallback { display: block; }
 .no-3d .stage-poster { display: none; }
-.no-3d .hero-fb-b { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
-.no-3d .hero[data-phase="b"] .hero-fb-b { opacity: 1; }
+/* Phones / no WebGL: the S8 ring hands over to the Li2S crystal as you scroll, like the 3D version:
+   the ring turns, shrinks and fades out while the crystal turns in, both tied to scroll (--p). */
+.no-3d .hero-fb-a, .no-3d .hero-fb-b { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; will-change: opacity, transform; }
+.no-3d .hero-fb-a { opacity: clamp(0, calc((.5 - var(--p, 0)) / .2), 1); transform: rotate(calc(var(--p, 0) * 70deg)) scale(calc(1 - var(--p, 0) * .45)); }
+.no-3d .hero-fb-b { opacity: clamp(0, calc((var(--p, 0) - .32) / .2), 1); transform: rotate(calc((.6 - var(--p, 0)) * -50deg)) scale(calc(.7 + var(--p, 0) * .35)); }
+@media (max-width: 600px) {
+  /* phones: as the text fades out, the crystal glides down to the middle of the screen */
+  .no-3d .hero-fb-b { transform: translateY(calc(clamp(0, calc((var(--p, 0) - .3) / .3), 1) * 22svh)) rotate(calc((.6 - var(--p, 0)) * -50deg)) scale(calc(.75 + var(--p, 0) * .45)); }
+}
+.reduced .hero-fb-a, .reduced .hero-fb-b { transform: none; }
+.reduced .hero-fb-b { opacity: 0; transition: opacity .4s; }
+.reduced .hero[data-phase="b"] .hero-fb-b { opacity: 1; }
+.reduced .hero[data-phase="b"] .hero-fb-a { opacity: 0; }
 .no-3d .hero-stage .stage-fallback { inset: 8% 0 8% 34%; }
 .no-3d .hotspots { opacity: 1; }
 .no-3d .cell-stage { display: grid; place-items: center; }
@@ -595,10 +609,21 @@ dialog[open] { animation: rise .5s var(--ease); }
 .no-3d .cell-labels li { position: static; display: block; transform: none; opacity: 1; margin-top: .3rem; }
 .no-3d .cell-labels { position: static; margin-top: 1rem; }
 .no-3d .cell-leaders { display: none; }
+/* phones and small tablets without 3D: the cell section scrolls normally and the stack fits its box */
+@media (max-width: 900px) {
+  .no-3d .cell { height: auto; }
+  .no-3d .cell-pin { position: relative; height: auto; min-height: 0; padding-block: clamp(4rem, 10vw, 6rem); }
+  .no-3d .cell-stage { height: auto; padding: 4.5rem 0 3.5rem; overflow: visible; }
+  .no-3d .cc-stack { width: min(240px, 60vw); height: min(240px, 60vw); }
+  .no-3d .cc-l { transform: translateZ(calc(var(--z) * (9px + var(--ex, 0) * 24px))); transition: transform .2s linear; }
+  .no-3d .cell-labels { margin-top: 3rem; }
+}
 .no-3d #cell-reset { display: none; }
 .no-3d .globe-stage { aspect-ratio: auto; }
 .no-3d .flatmap { display: block; }
 .no-3d .foot-stage .stage-fallback { inset: 0; }
+/* the logo sits in the middle of a wide 1920×804 frame: fill the square box with the centre */
+.foot-stage .fb-video { object-fit: cover; }
 .no-3d #cell-stage-hint { display: none; }
 
 /* 2. Reduced motion: no pinning, no autoplay, no smooth scroll. */
